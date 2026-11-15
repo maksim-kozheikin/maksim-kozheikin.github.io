@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чипсы и бейджи аптеки</title>
+<link rel="stylesheet" href="../pharmacy-storyboard/frames.css?v=stable-search">
+<style>
+body { background: #f4efec; color: #141414; }
+main { width: min(680px, calc(100% - 32px)); margin: 24px auto; }
+section { background: white; border-radius: 16px; margin-block: 16px; padding: 20px; }
+h2 { margin-bottom: 16px; font-size: 18px; }
+.samples { display:flex; flex-wrap:wrap; gap: 20px; align-items:center; }
+.sample { display:grid; gap: 8px; justify-items:center; font-size:13px; }
+.sample-pin { display:flex; justify-content:center; align-items:flex-start; width:170px; height:58px; }
+.sample-pin > div { position: relative !important; left: auto !important; top: auto !important; translate:none !important; zoom: 1.674; }
+.shown-chips { display:grid; gap:5px; }
+main:has(#enlarge:checked) .samples { display: grid; gap: 24px; }
+main:has(#enlarge:checked) .sample-pin { width: min(100%, 420px); height: 118px; }
+main:has(#enlarge:checked) .sample-pin > div { zoom: 3.348; }
+.shown-chips .ph-map-chip { zoom: 1.674; }
+iframe[hidden] { display:none !important; }
+.guide-toggle { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:14px; }
+main:has(#guides:checked) :is(.ph-map-chip, .ph-pin-count, .ph-pin-badge [data-name="цена"]) { position:relative; }
+main:has(#guides:checked) :is(.ph-map-chip, .ph-pin-count, .ph-pin-badge)::after {
+  content:""; position:absolute; z-index:2; top:50%; inset-inline:0; height:0;
+  border-top:1px dashed #f02d52; pointer-events:none;
+}
+.source { position:fixed; left:-2000px; top:0; width:375px; height:812px; border:0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Чипсы и бейджи аптеки</h1>
+  <label class="guide-toggle"><input type="checkbox" id="guides"> Показать линию центра</label>
+  <label class="guide-toggle"><input type="checkbox" id="enlarge"> Увеличить бейджи в 2 раза</label>
+  <section><h2>Бейджи карты</h2><div class="samples" id="pins"></div></section>
+  <section><h2>Чипсы в карточке аптеки</h2><div class="shown-chips" id="chips"></div></section>
+  <a href="choose.html?step=details">Открыть шторку аптеки</a>
+</main>
+<iframe class="source" id="map" title="Источник бейджей карты" src="choose.html?step=map&amp;motion" aria-hidden="true" tabindex="-1"></iframe>
+<iframe class="source" id="details" title="Источник чипсов" src="choose.html?step=stock&amp;favorite&amp;motion" aria-hidden="true" tabindex="-1"></iframe>
+<script>
+const options = new URLSearchParams(location.search);
+document.querySelector('#guides').checked = options.has('guides');
+document.querySelector('#enlarge').checked = options.has('enlarge');
+async function getFrame(id, selector) {
+  const source = document.getElementById(id);
+  for (let attempt = 0; attempt < 120; attempt += 1) {
+    const doc = source.contentDocument?.querySelector('iframe')?.contentDocument;
+    if (doc?.documentElement.dataset.chipAlignment === 'ready' && doc.querySelector(selector)) return doc;
+    await new Promise(resolve => setTimeout(resolve, 40));
+  }
+  throw new Error('Не удалось загрузить макет');
+}
+function copy(node) {
+  const clone = node.cloneNode(true);
+  const originals = node.querySelectorAll('img');
+  clone.querySelectorAll('img').forEach((img, i) => { img.src = originals[i].src; });
+  return clone;
+}
+(async () => {
+  const [map, details] = await Promise.all([getFrame('map', '.ph-primary-pin-map'), getFrame('details', '.ph-map-chip')]);
+  const selected = details.querySelector('.ph-primary-pin');
+  for (const [title, node, favorite] of [
+    ['Обычный', map.querySelector('.ph-primary-pin-map'), false],
+    ['Выбранный', selected, false],
+    ['Избранное', selected, true]
+  ]) {
+    const sample = document.createElement('div');
+    sample.className = 'sample';
+    const area = document.createElement('div');
+    area.className = 'sample-pin';
+    const pin = copy(node);
+    pin.querySelector('.ph-pin-heart').hidden = !favorite;
+    area.append(pin);
+    sample.append(area, title);
+    document.querySelector('#pins').append(sample);
+  }
+  document.querySelector('#chips').append(...[...details.querySelectorAll('.ph-chip-row')].map(copy));
+})();
+</script>
+</body>
+</html>

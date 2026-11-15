@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Marker" filter="url(#filter0_d_0_472)">
+<g id="Oval">
+<path d="M17 27C24.1797 27 30 21.1797 30 14C30 6.8203 24.1797 1 17 1C9.8203 1 4 6.8203 4 14C4 21.1797 9.8203 27 17 27Z" fill-rule="evenodd" clip-rule="evenodd" fill="#00B2AC"/>
+<mask id="stroke0_0_472" fill="white">
+<path d="M17 27C24.1797 27 30 21.1797 30 14C30 6.8203 24.1797 1 17 1C9.8203 1 4 6.8203 4 14C4 21.1797 9.8203 27 17 27Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path d="M17 27C24.1797 27 30 21.1797 30 14C30 6.8203 24.1797 1 17 1C9.8203 1 4 6.8203 4 14C4 21.1797 9.8203 27 17 27Z" stroke-width="4" stroke="white" mask="url(#stroke0_0_472)"/>
+</g>
+<path id="Oval_2" d="M17 19C19.7614 19 22 16.7614 22 14C22 11.2386 19.7614 9 17 9C14.2386 9 12 11.2386 12 14C12 16.7614 14.2386 19 17 19Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_472" x="0" y="0" width="34" height="34" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3"/>
+<feGaussianBlur stdDeviation="2"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_472"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_472" result="shape"/>
+</filter>
+</defs>
+</svg>

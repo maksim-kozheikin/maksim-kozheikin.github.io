@@ -17,6 +17,7 @@
 const V4_TILES = {
   medsi:[{w:12,h:6,img:"assets/ru-medsi-One-visual-style.webp",fit:"contain"}],
   "w:medsi-app":[{w:4,h:5,video:"assets/medsi/diagnostics-closed-loop-v9.mp4",poster:"assets/medsi/diagnostics-closed-loop-v6-poster.jpg"}],
+  "w:medsi-pharm":[{w:4,h:5,video:"assets/medsi/pharmacy-checkout/pharmacy-preview-paid-check.mp4",poster:"assets/medsi/pharmacy-checkout/pharmacy-poster.jpg"}],
   "w:medsi-cab":[{w:8,h:5,video:"assets/medsi/schedule-loop.mp4?v=in-window-notices",videoMobile:"assets/medsi/schedule-loop-720.mp4?v=in-window-notices",poster:"assets/medsi/schedule-loop-poster.png?v=in-window-notices"}],
   "w:medsi-ehr":[{w:12,h:7,video:"assets/medsi/ehr-motion-preview.mp4?v=visit-notes",poster:"assets/medsi/ehr-motion-poster.jpg"}],
   "w:sber-app":[{w:8,h:5,motion:"sber-app"}],
@@ -56,4 +57,4 @@ const V4_WORK_TILES = [
 ];
 
 /* Lead with the MEDSI demos, followed by the SberPravo tiles. */
-const V4_TILES_ORDER = {work:["w:medsi-cab:0","w:medsi-app:0","w:medsi-ehr:0","w:sber-video:0","w:sber-app:0","w:sber-search:0"]};
+const V4_TILES_ORDER = {work:["w:medsi-cab:0","w:medsi-app:0","w:medsi-ehr:0","w:medsi-pharm:0","w:sber-video:0","w:sber-app:0","w:sber-search:0"]};

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartMed · Основные макеты аптеки</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #faf9f8; color: #141414; font: 16px/1.5 system-ui, sans-serif; }
+    main { width: min(1260px, 100% - 32px); margin: 32px auto; }
+    h1, h2, p, ol { margin: 0; }
+    h1 { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; margin-bottom: 12px; }
+    header p { max-width: 760px; color: #5e5753; }
+    ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 18px; margin-top: 24px; }
+    li { min-width: 0; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 8px; background: #fff; border-radius: 16px; padding: 14px; }
+    h2 { font-size: 17px; line-height: 1.3; }
+    time { font-variant-numeric: tabular-nums; color: #5e5753; font-size: 14px; }
+    .stage { width: 100%; aspect-ratio: 4 / 5; margin-top: 4px; overflow: hidden; background: #f4efec; border-radius: 16px; position: relative; display: grid; place-items: center; }
+    .phone { position: relative; overflow: hidden; border-radius: 14px; box-shadow: 0 8px 24px #916d5040; }
+    iframe { position: absolute; inset: 0 auto auto 0; display: block; border: 0; transform-origin: top left; }
+    .links { display: flex; gap: 14px; font-size: 14px; }
+    a { color: #08756d; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Основные макеты аптеки</h1>
+    <p>Утверждённые HTML-макеты из ролика SmartMed. Каждый экран можно открыть отдельно.</p>
+    <p><a href="assets/medsi/pharmacy-checkout/pharmacy-preview-paid-check.mp4">Смотреть видео</a> · <a href="assets/medsi/pharmacy-checkout/chips-preview.html">Чипсы и бейджи</a></p>
+  </header>
+  <ol id="frames"></ol>
+</main>
+<script>
+  const home = 'home.html';
+  const figma = 'https://www.figma.com/design/0HCo7MWmADnJq6cc6FRsny/Portfolio?node-id=';
+  const directory = 'assets/medsi/pharmacy-checkout/';
+  const frames = [
+    ['00:00','Главная аптеки','Каталог, поиск и подборки товаров.',home,'2703-169104',414],
+    ['00:10','Три товара добавлены','Корзина появляется над нижним меню.', 'home.html?state=filled&scroll=popular','2703-169367',414],
+    ['00:13','Корзина','Три товара и кнопка выбора аптеки.', 'cart.html','2703-169760'],
+    ['00:16','Выбор аптеки','Карта с бейджами аптек.', 'choose.html?step=map','2648-117715'],
+    ['00:19','Карточка аптеки','Открытая шторка с адресом и чипсами.', 'choose.html?step=details','2648-117435'],
+    ['00:22','Аптека в избранном','Раскрытая шторка со списком товаров в наличии.', 'choose.html?step=stock&favorite','2648-117364'],
+    ['00:24','Оформление и оплата','Выбранная аптека, сумма и подтверждение оплаты на кнопке.', 'selected.html?scroll=end','2703-170189'],
+    ['00:27','Заказ создан','Первый статус заказа.', 'placed.html','2703-171038'],
+    ['00:28','Принят в работу','Второй статус заказа.', 'preparing.html','2703-171049'],
+    ['00:30','В пути','Третий статус заказа.', 'transit.html','2703-171062'],
+    ['00:31','Готов к выдаче','Карточка со штрихкодом заказа.', 'ready.html','2703-171086'],
+    ['00:33','Штрихкод для выдачи','Модалка со штрихкодом и имитацией сканирования.', 'ready.html?pickup'],
+    ['00:36','Заказ получен','Финальный статус и шторка оценки по кнопке Rate your order.', 'collected.html','2703-171075']
+  ];
+  const list = document.querySelector('#frames');
+  const resize = new ResizeObserver(entries => {
+    for (const { target, contentRect } of entries) {
+      const { width, height } = contentRect;
+      const phone = target.querySelector('.phone');
+      const frame = phone.querySelector('iframe');
+      const scale = Math.min(width * .90 / frame.width, height * .88 / frame.height);
+      phone.style.width = frame.width * scale + 'px';
+      phone.style.height = frame.height * scale + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+    }
+  });
+  for (const [time, title, copy, path, node, width = 375] of frames) {
+    const url = directory + path;
+    const item = document.createElement('li');
+    item.innerHTML = `<time>${time}</time><h2>${title}</h2><p>${copy}</p><div class="stage"><div class="phone"><iframe loading="lazy" width="${width}" height="812" src="${url}" title="${title}"></iframe></div></div><div class="links"><a href="${url}">HTML</a>${node ? `<a href="${figma + node}">Figma</a>` : ''}</div>`;
+    list.append(item);
+    resize.observe(item.querySelector('.stage'));
+  }
+</script>
+</body>
+</html>

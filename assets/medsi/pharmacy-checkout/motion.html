@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartMed · Pharmacy flow</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4efec; }
+  .stage { position: relative; width: min(100vw, 80vh); aspect-ratio: 4 / 5; margin: auto; }
+  .mockup { position: absolute; top: 50%; left: 50%; width: 375px; height: 812px; }
+  .phone { position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate; border-radius: 24px; box-shadow: 0 16px 45px #916d5044; background: #f6f6f6; }
+  iframe { position: absolute; inset: 0 auto auto 0; width: 375px; height: 812px; border: 0; background: #f6f6f6; }
+  iframe[title="home"], iframe[title="loop"] { clip-path: inset(0 round 26.5px); }
+  .tap { position: absolute; top: 0; left: 0; width: 27px; height: 27px; border: 1.5px solid rgb(0 112 110 / 70%); border-radius: 50%; background: rgb(0 178 172 / 14%); box-shadow: 0 0 0 1px rgb(255 255 255 / 72%); pointer-events: none; z-index: 5; }
+</style>
+</head>
+<body>
+<div class="stage"><div class="mockup"><div class="phone"><div class="tap" hidden></div></div></div></div>
+<script src="motion.js?v=payment-confirmation"></script>
+</body>
+</html>

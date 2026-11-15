@@ -1,0 +1,375 @@
+@font-face { font-family: "MTS Sans"; src: url("../fonts/MTSSans-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "MTS Sans"; src: url("../fonts/MTSSans-Medium.ttf"); font-weight: 500; }
+:root { font-family: "MTS Sans", sans-serif; }
+* { box-sizing: border-box; border: 0 solid; }
+html, body { margin: 0; width: 100%; height: 100%; }
+p, h1, h2, h3 { margin: 0; }
+img { display: block; }
+[data-name="Status Bar"] p { white-space: nowrap; }
+[data-name="Search Field"] > div[data-name="input"] { inset-inline: 0; }
+[data-name="ContainerChips"] { height: 19.12px; overflow: hidden; }
+[data-node-id="2648:117364"] [data-name="BottomPanel Choice"] { margin-top: auto; }
+/* Figma uses a subpixel outline. Draw it over the frame without shifting the map. */
+body > [data-name="Conten for mockup"] { border: 0 !important; }
+body > [data-name="Conten for mockup"]::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 .3px #e0e0e0;
+  pointer-events: none;
+  content: "";
+}
+[data-node-id="2648:117716"] { top: 0 !important; translate: -50% 0 !important; }
+[data-node-id="2648:117715"] [data-name="Nav Bar"] { width: 224px !important; }
+[data-node-id="2648:117364"] [data-name="BottomPanel Choice"] { translate: 0 -4px; }
+[data-node-id="2648:117364"] [data-name="Order list"] { padding-bottom: 2px; }
+[data-name="ContainerChips"].ph-sheet-chips {
+  display: flex;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  cursor: grab;
+  height: 19.12px;
+}
+.ph-sheet-chips:active { cursor: grabbing; }
+.ph-map-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding-inline: 5px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: #ebebeb;
+  color: #141414;
+  font: 400 7.78px/10.75px 'MTS Sans', sans-serif;
+  height: 19.12px;
+}
+.ph-map-chip:is(.bonus,.medium) { font-weight: 500; }
+.ph-map-chip.bonus { background: #ffd644; }
+.ph-map-chip img { width: 9.56px; height: 9.56px; flex-shrink: 0; }
+.ph-pin-heart { position: absolute; top: -5.4px; right: -2.8px; width: 13.5px; height: 13.5px; z-index: 1; pointer-events: none; }
+.ph-primary-pin-map .ph-pin-heart { top: .8px; width: 8.52px; height: 8.52px; }
+.ph-pin-badge .ph-pin-count { justify-content: center !important; padding-inline: 4px !important; }
+.ph-pin-count p { transform: translateY(.45px); }
+[hidden] { display: none !important; }
+.ph-metro-dots {
+  flex: none;
+  width: 2.4px;
+  height: 2.4px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: #dc7a1f;
+  box-shadow: 4px 0 #c91d99;
+}
+
+/* Keep the sheet footer outside the two independently scrollable regions. */
+body:has(.ph-sheet-content) [data-name="ContainerBottomSheet"] { overflow: hidden !important; }
+.ph-sheet-content {
+  flex: 1 1 0 !important;
+  min-height: 0;
+  height: auto !important;
+  gap: 0 !important;
+}
+.ph-sheet-scroll {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7.168px;
+  padding-bottom: 7.168px;
+}
+.ph-sheet-scroll > * { flex-shrink: 0; }
+.ph-sheet-footer { margin-top: 0 !important; }
+.ph-sheet-footer:not([data-scroll-end]) {
+  box-shadow: 0 -2px 8px rgb(0 0 0 / 6%);
+  backdrop-filter: blur(16px);
+}
+
+.ph-stock-sheet { justify-content: flex-end; }
+.ph-stock-sheet > [data-name="BottomSheet"] {
+  height: auto !important;
+  overflow: visible !important;
+  z-index: 1;
+}
+.ph-stock-sheet > [data-name="BottomSheet"] > [data-name="Overlay"] { display: none; }
+.ph-stock-sheet .ph-sheet-content {
+  flex: 0 0 auto !important;
+  height: calc(155px + 77px * var(--ph-expansion, 0)) !important;
+  z-index: 1;
+}
+.ph-stock-sheet .ph-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: black;
+  opacity: calc(.38 * var(--ph-expansion, 0));
+}
+.ph-stock-sheet [data-name="Grabber BottomSheet"] { touch-action: none; cursor: grab; }
+.ph-stock-sheet [data-name="Switcher/close-banner"] { cursor: pointer; }
+.ph-sheet-scroll { overscroll-behavior-y: contain; }
+.ph-map-zoom { transition: scale 650ms cubic-bezier(.32, .72, 0, 1); }
+@media (prefers-reduced-motion: reduce) { .ph-map-zoom { transition: none; } }
+
+.ph-map-zoom {
+  inset: 0 !important;
+  width: 224px !important;
+  height: 486px !important;
+  translate: none !important;
+}
+.ph-map-zoom img {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  transform-origin: 50% 44%;
+  transform: scale(var(--map-zoom, 1));
+  transition: transform 650ms cubic-bezier(.32, .72, 0, 1);
+}
+.ph-stock-sheet .ph-sheet-chips {
+  height: auto;
+  overflow: visible;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding-block: 4px 6px;
+  cursor: auto;
+  touch-action: auto;
+}
+.ph-map-chip { display: inline-grid; grid-auto-flow: column; place-content: center; align-items: center; }
+.ph-map-chip > span:first-of-type { line-height: 10.75px; transform: translateY(.4px); }
+.ph-pin-badge [data-name="цена"] { padding-top: 0 !important; }
+.ph-pin-badge .ph-pin-count { justify-content: center !important; }
+.ph-pin-count p, .ph-pin-badge [data-name="цена"] p { transform: translateY(.28px); }
+.ph-primary-pin > [data-name="polygon"] { margin-top: -.85px; }
+.ph-primary-pin > [data-name="polygon"] img { display: none !important; }
+.ph-primary-pin > [data-name="polygon"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #00b2ac;
+  clip-path: polygon(0 0, 100% 0, 66% 38%, 50% 100%, 34% 38%);
+}
+.ph-stock-sheet > :is([data-name="BottomSheet"], .ph-sheet-content) { transform: translateY(var(--ph-sheet-offset, 0px)); }
+.ph-stock-sheet[data-closing] { --ph-sheet-offset: 486px; }
+.ph-stock-sheet[data-closing] > :is([data-name="BottomSheet"], .ph-sheet-content) { transition: transform 300ms cubic-bezier(.32, .72, 0, 1); }
+.ph-stock-sheet[data-closing] .ph-sheet-scrim { opacity: 0; transition: opacity 300ms ease; }
+.ph-stock-sheet [data-name="Switcher/close-banner"] { min-width: 14.336px; min-height: 14.336px; }
+.ph-stock-sheet [data-name="Switcher/close-banner"]::after { content: ""; position: absolute; inset: -6px; }
+@media (prefers-reduced-motion: reduce) {
+  .ph-map-zoom img, .ph-stock-sheet[data-closing] > *, .ph-stock-sheet[data-closing] .ph-sheet-scrim { transition: none; }
+}
+.ph-primary-pin-map { left: 50% !important; top: 124px !important; translate: -50% -50%; }
+.ph-primary-pin-map > .ph-pin-badge { height: 15.837px !important; gap: 3.167px !important; padding-inline: 1.584px 5.626px !important; }
+.ph-primary-pin-map > .ph-pin-badge .ph-pin-count { height: 13.205px !important; }
+.ph-primary-pin-map > .ph-pin-badge .ph-pin-count > div { font-size: 9.502px !important; }
+.ph-primary-pin-map > .ph-pin-badge .ph-pin-count p { line-height: 13.205px !important; }
+.ph-primary-pin-map > .ph-pin-badge [data-name="цена"] > div { font-size: 12.19px !important; }
+.ph-primary-pin-map > .ph-pin-badge [data-name="цена"] p { line-height: 16.879px !important; }
+.ph-primary-pin-map > .ph-pin-badge [data-name="Logo / Medsi"] { width: 19.692px !important; height: 11.253px !important; }
+.ph-primary-pin-map > [data-name="polygon"] { width: 13.128px !important; height: 6.564px !important; }
+.ph-primary-pin-map > [data-name="Map Pin Mini Medsi"] :is(div:first-child, div:first-child > div > div) { width: 11.253px !important; height: 11.253px !important; }
+
+[data-name="ContainerChips"].ph-sheet-chips {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  height: 29px;
+  padding-block: 4px 6px;
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  touch-action: pan-x;
+  cursor: grab;
+}
+.ph-map-back { display: grid; place-items: center; width: 28px; height: 26px; margin-left: 4px; }
+.ph-map-back img { width: 14.336px; height: 14.336px; }
+
+.ph-map-zoom img {
+  transform-origin: 50% 28%;
+  transition: transform 850ms cubic-bezier(.32, .72, 0, 1);
+}
+.ph-sheet-scroll [data-name="item"] .ph-sheet-product-photo { background: white !important; border-radius: 4px; overflow: hidden; }
+.ph-sheet-product-photo img { mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) { .ph-map-zoom img { transition: none; } }
+.ph-zoom-marker { transition: transform 850ms cubic-bezier(.32, .72, 0, 1); }
+@media (prefers-reduced-motion: reduce) { .ph-zoom-marker { transition: none; } }
+
+.ph-primary-pin-map { min-width: 26px; min-height: 26px; justify-content: center; top: 124px !important; }
+.ph-primary-pin:not(.ph-primary-pin-map) > :is([data-name="content"], [data-name="polygon"]) { opacity: var(--ph-badge-reveal, 1); }
+.ph-map-capture :is(.ph-map-zoom img, .ph-zoom-marker) { transition: none; }
+[data-node-id="2648:117715"] [data-name="Map Pin Mini Other"] { opacity: var(--ph-blue-pins, 0); transition: opacity 180ms ease; }
+.ph-map-capture [data-name="Map Pin Mini Other"] { transition: none; }
+
+.ph-stock-sheet { z-index: 5; }
+.ph-stock-sheet .ph-sheet-content { height: var(--ph-sheet-height, 155px) !important; }
+.ph-stock-sheet .ph-sheet-scroll { overflow: hidden; }
+.ph-stock-sheet [data-name="ContainerChips"].ph-sheet-chips { position: relative; z-index: 1; background: #f6f6f6; }
+.ph-primary-pin-map > .ph-pin-badge { height: 10px !important; gap: 2px !important; padding-inline: 1px 3.553px !important; }
+.ph-primary-pin-map > .ph-pin-badge .ph-pin-count { height: 8px !important; padding-inline: 2px !important; }
+.ph-primary-pin-map > .ph-pin-badge .ph-pin-count > div { font-size: 6px !important; }
+.ph-primary-pin-map > .ph-pin-badge .ph-pin-count p { line-height: 8px !important; }
+.ph-primary-pin-map > .ph-pin-badge [data-name="цена"] > div { font-size: 7.698px !important; }
+.ph-primary-pin-map > .ph-pin-badge [data-name="цена"] p { line-height: 10.658px !important; }
+.ph-primary-pin-map > .ph-pin-badge [data-name="Logo / Medsi"] { width: 12.434px !important; height: 7.105px !important; }
+.ph-primary-pin-map > [data-name="polygon"] { width: 8.29px !important; height: 4.145px !important; }
+.ph-primary-pin-map > [data-name="Map Pin Mini Medsi"] :is(div:first-child, div:first-child > div > div) { width: 7.105px !important; height: 7.105px !important; }
+
+.ph-primary-pin-map { scale: var(--ph-pin-magnify, 1); transform-origin: center calc(100% - 5px); transition: scale 850ms cubic-bezier(.32, .72, 0, 1); }
+.ph-map-capture .ph-primary-pin-map { transition: none; }
+.ph-map-chip > span:first-of-type { display: grid; place-items: center; line-height: 11px; transform: translateY(.75px); }
+.ph-stock-sheet .ph-sheet-footer[data-scroll-end] { background: transparent; box-shadow: none; backdrop-filter: none; }
+@media (prefers-reduced-motion: reduce) { .ph-primary-pin-map { transition: none; } }
+.ph-map-chip > span:first-of-type { transform: translateY(-.4px); }
+[data-name="ContainerBottomSheet"]:has(.ph-sheet-content) .ph-sheet-footer[data-scroll-end] { background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; }
+
+.ph-stock-sheet [data-name="ContainerChips"].ph-sheet-chips {
+  flex-wrap: wrap;
+  height: auto;
+  gap: 3px;
+  overflow: visible;
+  touch-action: auto;
+  cursor: auto;
+}
+.ph-map-chip { gap: 3px; padding-inline: 5px; }
+.ph-map-chip > span:first-of-type { transform: translateY(-.25px); }
+.ph-pin-badge [data-name="цена"] p,
+.ph-pin-count p { transform: translateY(-.27px); }
+.ph-stock-complete { color: #008779 !important; }
+[data-node-id="2648:117715"] [data-name="Nav Bar"] {
+  transform: translateY(calc(-1 * var(--ph-nav-hide, 0%)));
+  transition: transform 850ms cubic-bezier(.32, .72, 0, 1);
+}
+.ph-map-capture [data-name="Nav Bar"] { transition: none; }
+[data-node-id="2648:117855"] {
+  background-color: rgb(255 255 255 / var(--ph-map-status-fill, 1)) !important;
+  transition: background-color 850ms cubic-bezier(.32, .72, 0, 1);
+}
+.ph-map-capture [data-node-id="2648:117855"] { transition: none; }
+[data-node-id="2648:117715"] [data-name="Nav Bar"] [data-name="Status Bar"] { visibility: hidden; }
+[data-node-id="2648:117715"] :is(
+  [data-node-id="2648:117718"],
+  .ph-zoom-marker:not([data-node-id="2648:117743"])
+) {
+  opacity: calc(var(--ph-map-extras, 1) * var(--ph-marker-visibility, 1));
+}
+[data-node-id="2648:117715"] .ph-zoom-marker[data-name="Map Pin Mini Other"] {
+  --ph-marker-visibility: var(--ph-blue-pins, 0);
+}
+.ph-map-capture .ph-zoom-marker[data-name="Map Pin Mini Other"] { transition: none; }
+html:not(.ph-map-capture) [data-node-id="2648:117718"] { transition: opacity 450ms ease; }
+[data-node-id="2648:117364"] { --ph-map-status-fill: 0; }
+@media (prefers-reduced-motion: reduce) {
+  [data-node-id="2648:117715"] [data-name="Nav Bar"] { transition: none; }
+}
+
+.ph-map-chip {
+  height: calc(32px / 1.674);
+  padding-inline: calc(12px / 1.674);
+}
+.ph-pin-badge { align-items: baseline !important; }
+.ph-pin-badge :is(.ph-pin-count, [data-name="цена"]) { align-self: baseline; }
+.ph-pin-badge [data-name="лого"] { align-self: center; }
+.ph-pin-badge :is(.ph-pin-count, [data-name="цена"]) p { transform: none; }
+.ph-pin-badge .ph-pin-count p { line-height: 1 !important; }
+.ph-pin-badge [data-name="цена"] p { line-height: 1 !important; }
+.ph-pin-badge .ph-pin-count { padding-block: 1px; }
+.ph-sheet-preview [data-name="Conten for mockup"] { background: transparent !important; }
+.ph-sheet-preview [data-name="Conten for mockup"]::after { display: none; }
+.ph-sheet-preview [data-name="Раскрытие шторки"] > :not(.ph-stock-sheet) { visibility: hidden; }
+.ph-sheet-preview .ph-sheet-scrim { opacity: 0 !important; }
+
+.ph-stock-sheet [data-name="Title3"] { padding-bottom: 2px !important; }
+.ph-stock-sheet [data-name="ContainerChips"].ph-sheet-chips {
+  display: grid;
+  padding-block: 4px 6px;
+}
+.ph-chip-row { display: flex; gap: 3px; align-items: center; min-width: 0; }
+.ph-map-chip .ph-chip-label { display: block; }
+.ph-map-chip .ph-chip-label,
+.ph-pin-badge :is(.ph-pin-count, [data-name="цена"]) p { transform: translateY(var(--optical-center, 0px)); }
+.ph-map-chip { border-radius: 999px; }
+.ph-pin-badge { align-items: center !important; }
+.ph-pin-badge :is(.ph-pin-count, [data-name="цена"]) { align-self: center; }
+.ph-pin-badge .ph-pin-count { padding-block: 0; }
+.ph-primary-pin > [data-name="polygon"] img { display: block !important; }
+.ph-primary-pin > [data-name="polygon"]::after { display: none; }
+.ph-sheet-preview.ph-motion-sheet .ph-sheet-scrim { opacity: var(--ph-motion-dim, 0) !important; }
+
+/* MTS Sans glyphs need a small shift after the browser positions the line box. */
+.ph-map-chip .ph-chip-label { translate: 0 calc(1px / 1.674); }
+.ph-map-chip.bonus .ph-chip-label { translate: 0 calc(.54px + 1px / 1.674); }
+.ph-product-bonus {
+  height: calc(18px / 1.674) !important;
+  padding-inline: calc(6px / 1.674) !important;
+  gap: 1.5px !important;
+}
+.ph-product-bonus.bonus .ph-chip-label { translate: none; }
+.ph-product-bonus > [data-name="Union"] { translate: 0 .6px; }
+.ph-product-bonus img { width: 100%; height: 100%; }
+.ph-primary-pin-map > .ph-pin-badge .ph-pin-count p { translate: 0 .33px; }
+/* Selected pin proportions measured against the 191 px pill in the reference. */
+.ph-primary-pin-detail .ph-pin-badge {
+  display: block !important;
+  width: 105.3px;
+  padding: 0 !important;
+}
+.ph-primary-pin-detail .ph-pin-badge > div { position: absolute !important; }
+.ph-primary-pin-detail .ph-pin-count {
+  inset: 1.49px auto auto 1.58px;
+  width: 31.42px;
+  height: 12.85px !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+.ph-primary-pin-detail .ph-pin-badge [data-name="цена"] {
+  inset: 0 auto 0 36.32px;
+}
+.ph-primary-pin-detail .ph-pin-badge [data-name="лого"] {
+  inset: 0 5.6px auto auto;
+}
+.ph-primary-pin-detail .ph-pin-count p { translate: 0 .15px; }
+.ph-primary-pin-detail .ph-pin-badge [data-name="цена"] p { translate: 0 .45px; }
+.ph-primary-pin-detail > [data-name="polygon"] {
+  width: 13.6px !important;
+  height: 6.99px !important;
+  margin-top: -.5px;
+}
+.ph-primary-pin-detail [data-name="Map Pin Mini Medsi"] {
+  margin-top: .05px;
+}
+.ph-primary-pin-detail [data-name="Map Pin Mini Medsi"] [style*="box-shadow"] {
+  border-width: 1.86px !important;
+  box-sizing: border-box;
+  box-shadow: 0 1.8px 2.7px #0004 !important;
+}
+.ph-primary-pin-detail [data-name="Map Pin Mini Medsi"] [style*="rotate"] {
+  rotate: none !important;
+}
+.ph-map-pin-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute !important;
+  pointer-events: none;
+  left: 50% !important;
+  top: auto !important;
+  bottom: calc(-.5px * var(--ph-pin-multiplier, 1));
+  translate: -50% 0 !important;
+  scale: var(--ph-pin-multiplier, 1);
+  transform-origin: bottom center;
+}
+.ph-primary-pin-map[data-detail-art] > :not(.ph-map-pin-art, .ph-pin-heart) {
+  visibility: hidden;
+}
+[data-node-id="2648:117364"] > [data-name="Status Bar"] { z-index: 1; pointer-events: none; }
+.ph-sheet-preview [data-name="Status Bar"] { visibility: hidden; }
+[data-name="Switcher/close-banner"]:active,
+.ph-stock-sheet [role="button"]:active {
+  filter: brightness(.98);
+  scale: .985;
+}
+[data-demo-press] {
+  filter: brightness(calc(1 - .025 * var(--press-depth, 1)));
+  scale: calc(1 - .014 * var(--press-depth, 1));
+}
+.ph-primary-pin-map[data-demo-press] { scale: calc(var(--ph-pin-magnify, 1) * (1 - .014 * var(--press-depth, 1))); }

@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Checkbox">
+<rect id="bg" x="2" y="2" width="20" height="20" rx="4" fill="#00B2AC"/>
+<path id="Check" d="M11.1438 15.9902C10.7531 16.3819 10.1186 16.3819 9.72782 15.9902L6.90408 13.1596C6.51492 12.7695 6.5149 12.1381 6.90403 11.7479C7.29453 11.3564 7.9287 11.3564 8.31923 11.7479L10.4359 13.8695L16.0807 8.20951C16.4712 7.81796 17.1054 7.81794 17.496 8.20946C17.8851 8.59954 17.8851 9.23094 17.496 9.62105L11.1438 15.9902Z" fill="white"/>
+</g>
+</svg>
