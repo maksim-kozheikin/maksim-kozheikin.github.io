@@ -95,9 +95,14 @@ function v4TilesFile(){
    • нажмите на плитку — внизу появятся заготовки форм и точная подстройка.
 ============================================================ */
 let V4_SEL = null;
+function v4SaveTileOrder(box, keys){
+  const loc = v4TilesLocal();
+  loc.__order = loc.__order || {};
+  loc.__order[box.dataset.mode || "work"] = keys;
+  v4TilesSave(loc);
+}
 function v4TilesBindEditor(box, rerender){
   if(!v4TilesEdit()) return;
-  const mode = () => box.dataset.mode || "work";
   const tiles = () => [...box.querySelectorAll(".m-tile")];
   const save = (fn) => { const loc = v4TilesLocal(); fn(loc); v4TilesSave(loc); };
   const setSize = (key, w, h) => save(loc=>{ loc[key] = {w, h}; });
@@ -136,11 +141,12 @@ function v4TilesBindEditor(box, rerender){
     if(!dragKey) return;
     const t = ev.target.closest(".m-tile"); if(!t) return;
     ev.preventDefault();
+    if(t.dataset.key===dragKey) return;
     const keys = tiles().map(x=>x.dataset.key).filter(k=>k!==dragKey);
     const r = t.getBoundingClientRect(), after = ev.clientX > r.left + r.width/2;
     let i = keys.indexOf(t.dataset.key); if(after) i++;
     keys.splice(i, 0, dragKey);
-    save(loc=>{ loc.__order = loc.__order || {}; loc.__order[mode()] = keys; });
+    v4SaveTileOrder(box, keys);
     V4_SEL = dragKey; dragKey = null; rerender();
   });
 
@@ -171,8 +177,19 @@ function v4TilesBar(box, rerender){
   const t = V4_SEL && box.querySelector(`.m-tile[data-key="${CSS.escape(V4_SEL)}"]`);
   const w = t ? +t.style.getPropertyValue("--w") : 0, h = t ? +t.style.getPropertyValue("--h") : 0;
   const name = t ? (t.querySelector(".row-ti")||{}).textContent : "";
+  const keys = [...box.querySelectorAll(".m-tile")].map(tile=>tile.dataset.key);
+  const index = keys.indexOf(V4_SEL);
+  const arrow = (step, label, disabled) => `<button class="m-ic" data-move="${step}" title="${label}" aria-label="${label}" ${disabled?"disabled":""}>
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10h14m-6-6 6 6-6 6" transform="rotate(${step<0?180:0} 10 10)"/>
+    </svg></button>`;
   bar.innerHTML = `<b>Плитки</b>
-    <span class="m-hint">${t ? `${name} · ${w}×${h}` : "Перетаскивайте плитки, тяните за уголок, нажмите — чтобы выбрать"}</span>
+    ${t ? `<div class="m-order" role="group" aria-label="Порядок плитки">
+      ${arrow(-1,"Переместить на позицию раньше",index===0)}
+      <span>${index+1} / ${keys.length}</span>
+      ${arrow(1,"Переместить на позицию позже",index===keys.length-1)}
+    </div>` : ""}
+    <span class="m-hint">${t ? `${name} · ${w}×${h}` : "Выберите плитку для перемещения стрелками или перетащите её"}</span>
     ${t ? TILE_PRESETS.map(p=>`<button class="m-ic${p.w===w&&p.h===h?" on":""}" data-p="${p.k}" title="${p.t}">${ico(p.ic)}</button>`).join("")
       + `<button data-d="w-" title="Уже">W−</button><button data-d="w+" title="Шире">W+</button><button data-d="h-" title="Ниже">H−</button><button data-d="h+" title="Выше">H+</button>` : ""}
     <span class="m-sp"></span>
@@ -187,6 +204,24 @@ function v4TilesBar(box, rerender){
       m.innerHTML = `<p>Содержимое assets/v4-tiles-data.js — скопируйте в файл или пришлите мне</p><textarea readonly></textarea><button>Закрыть</button>`;
       m.querySelector("textarea").value = txt; m.querySelector("button").onclick = ()=>m.remove(); return; }
     if(!t) return;
+    if(b.dataset.move){
+      const step = Number(b.dataset.move), target = index + step;
+      if(index<0 || target<0 || target>=keys.length) return;
+      [keys[index], keys[target]] = [keys[target], keys[index]];
+      v4SaveTileOrder(box, keys);
+      rerender();
+      const selected = box.querySelector(".m-sel");
+      if(selected){
+        const bounds = selected.getBoundingClientRect();
+        const top = document.querySelector(".crm-bar")?.getBoundingClientRect().bottom || 0;
+        const bottom = bar.getBoundingClientRect().top;
+        if(bounds.top<top || bounds.bottom>bottom)
+          window.scrollBy({top:bounds.top-top-Math.max(0,(bottom-top-bounds.height)/2),behavior:"instant"});
+      }
+      const next = bar.querySelector(`[data-move="${step}"]:enabled`) || bar.querySelector("[data-move]:enabled");
+      next?.focus({preventScroll:true});
+      return;
+    }
     let nw = w, nh = h; const p = TILE_PRESETS.find(x=>x.k===b.dataset.p); if(p){ nw=p.w; nh=p.h; }
     if(b.dataset.d==="w-") nw=Math.max(1,w-1); if(b.dataset.d==="w+") nw=Math.min(12,w+1);
     if(b.dataset.d==="h-") nh=Math.max(1,h-1); if(b.dataset.d==="h+") nh=Math.min(16,h+1);

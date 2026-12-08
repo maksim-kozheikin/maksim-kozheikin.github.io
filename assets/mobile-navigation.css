@@ -99,9 +99,9 @@
   html body.mobile-bottom-nav .fixed-back a{padding:0}
   html body.mobile-bottom-nav .duties-more{margin-top:var(--more-gap,4px)}
   .mobile-bottom-nav .m-img.m-video{inset:0}
-  .mobile-bottom-nav .m-tile:has(.m-video){grid-column:1 / -1;grid-row:span var(--h)}
   @media(max-width:640px){
-    .mobile-bottom-nav .m-tile:has(.m-video){grid-row:span 4}
+    .mobile-bottom-nav .m-tile:has(.m-video){grid-column:1 / -1;grid-row:span 4}
+    .mobile-bottom-nav .m-tile:has(.m-video-portrait){grid-row:span var(--h)}
   }
   .mobile-bottom-nav .m-img.m-video video{width:100%;height:100%;object-fit:contain}
   .fixed-sheet::backdrop{background:transparent}

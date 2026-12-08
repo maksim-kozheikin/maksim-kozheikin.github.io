@@ -128,6 +128,7 @@ location.assign(url.href);
 }
 
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.hasAttribute('download')||a.target==='_blank')return;const raw=a.getAttribute('href');
+if(a.closest('.m-tile[draggable]'))return;
 if(sheet.contains(a)&&a.matches('.v4row[aria-current="page"]')){
 const sub=a.nextElementSibling;
 if(sub?.classList.contains('subnav')){e.preventDefault();e.stopImmediatePropagation();toggleSection(a,sub);return}

@@ -249,30 +249,14 @@ body[data-mode="life"] [data-view="personal"]{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.duties{max-height:none!important}.toggle{display:none!important}.sidebar,.topbar,.scrim,.back,.dl-btn,#home{display:none!important}.cv-view{display:block!important}.main{padding:0}}
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=77">
-<link rel="stylesheet" href="assets/mobile-navigation.css?v=85">
+<link rel="stylesheet" href="assets/v4.css?v=tile-order">
+<link rel="stylesheet" href="assets/mobile-navigation.css?v=tablet-grid">
 <style>
   .m-tile:has(.m-video-portrait) {
     background:#F4EFEC;
   }
   .m-img.m-video-portrait video {
     object-fit:contain;
-  }
-  @media (max-width:900px) {
-    body.mobile-bottom-nav .m-tile:has(.m-video-portrait) {
-      grid-column:span var(--w);
-      grid-row:span var(--h);
-    }
-  }
-  @media (min-width:641px) and (max-width:900px) {
-    body.mobile-bottom-nav .m-tile[data-key="w:medsi-cab:0"] {
-      grid-column:span var(--w);
-    }
-  }
-  @media (max-width:640px) {
-    body.mobile-bottom-nav .m-tile:has(.m-video-portrait) {
-      grid-column:1 / -1;
-    }
   }
 </style>
 </head>
@@ -377,10 +361,10 @@ body[data-mode="life"] [data-view="personal"]{display:block}
 <script src="assets/ui.js?v=77"></script>
 <script src="assets/site.js?v=76"></script>
 <script src="assets/v4.js?v=76"></script>
-<link rel="stylesheet" href="assets/sber-app-motion.css?v=search-tile-1">
+<link rel="stylesheet" href="assets/sber-app-motion.css?v=search-grid">
 <script src="assets/sber-app-motion.js?v=3"></script>
-<script src="assets/v4-tiles-data.js?v=smartmed-pharmacy"></script>
-<script src="assets/v4-tiles.js?v=portrait-video"></script>
+<script src="assets/v4-tiles-data.js?v=crm-layout-1208"></script>
+<script src="assets/v4-tiles.js?v=tile-order"></script>
 <script src="assets/v4-video.js?v=76"></script>
 <script>
 /* ============================================================
@@ -435,7 +419,7 @@ body[data-mode="life"] [data-view="personal"]{display:block}
      "Осуществлял поддержку и развитие всех вышеупомянутых продуктов и сервисов.",
      "В сотрудничестве с продактами и CPO накидывали идеи для развития сервисов, помогал с разработкой концепций и новых фичей, основываясь на потребностях бизнеса и обратной связи от пользователей.",
      "Разработал концепцию дизайна приложения, которая объединила различные продукты в единую визуальную систему. Это позволило нашей платформе выглядеть консистентно и современно в глазах пользователей и положительно выделяться на фоне конкурентов.",
-     "Создал и поддерживал дизайн-систему в тесном сотрудничестве с фронтенд-разработчиками, что ускорело процесс разработки. Позже нанял дизайнера, который занимался только дизайн-системой.",
+     "Создал и развивал дизайн-систему совместно с фронтенд-разработкой, а позже нанял и онбордил выделенного специалиста для ее поддержки, что ускорило сборку макетов и верстку новых фич.",
      "Благодаря быстрым качественным UX-исследованиям, улучшил процесс записи, что значительно уменьшило нагрузку на колл-центр, тем самым экономя деньги для компании.",
      "Принимая участие в процессе найма, помог отделу HR с описанием и оформлением вакансий с точки зрения дизайнеров, которые могут рассматривать нашу компанию как потенциального работодателя.",
      "Помогал создавать и оформлять маркетинговые кампании, в том числе рассылки, сторис и лендинги с интерактивами к большим праздникам, что привлекло новых клиентов и укрепило лояльность уже существующих пользователей.",
@@ -451,7 +435,7 @@ body[data-mode="life"] [data-view="personal"]{display:block}
      "Supported and grew all of the products and services above.",
      "With PMs and the CPO we generated ideas for the services; I helped shape concepts and new features based on business needs and user feedback.",
      "Created an app design concept that unified the different products into one visual system. This made our platform look consistent and modern to users and stand out against competitors.",
-     "Built and maintained a design system in close collaboration with front-end developers, which sped up development. Later hired a designer dedicated to the design system.",
+     "Built and developed a design system with the front-end team. Later, I hired and onboarded a dedicated specialist to maintain it. This helped designers create mockups faster and developers implement new features more quickly.",
      "Thanks to fast, high-quality UX research I improved the booking flow, which significantly reduced call-center load and saved the company money.",
      "Taking part in hiring, I helped HR describe and present vacancies from a designer’s point of view.",
      "Helped create and design marketing campaigns, including newsletters, stories and interactive holiday landing pages, which attracted new clients and strengthened loyalty of existing users.",
@@ -824,6 +808,6 @@ window.CRM_HOST = {
 };
 </script>
 <script src="assets/crm-editor.js?v=76" defer></script>
-<script src="assets/mobile-navigation.js?v=83"></script>
+<script src="assets/mobile-navigation.js?v=tile-order"></script>
 </body>
 </html>
