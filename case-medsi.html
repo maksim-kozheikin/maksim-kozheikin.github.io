@@ -334,7 +334,7 @@ a.row[aria-current="page"] .row-arr{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=77">
+<link rel="stylesheet" href="assets/v4.css?v=video-panel-1">
 <style>/* Medsi: заголовки кейсов («Единый стиль приложения», «Главный экран») того же размера, что разделы («Приложение SmartMed», «Исследования») */
 .block:not(.group) .block-title{font-size:var(--t-display);line-height:round(nearest,calc(var(--t-display) * 1.15),1px);letter-spacing:normal}</style>
 <link rel="stylesheet" href="assets/mobile-navigation.css?v=84">
@@ -1368,7 +1368,7 @@ const CURRENT = "medsi";
             "comparison": true,
             "imgs": [
               {"src": "assets/medsi/case-previews/ru/16-ehr-summary-before.webp", "alt": "Резюме ЭМК в старом интерфейсе", "cap": "", "w": 100},
-              {"src": "assets/medsi/case-previews/ru/23-ehr-summary.webp?v=lines-1", "alt": "Резюме ЭМК в обновлённом интерфейсе", "cap": "", "w": 100}
+              {"src": "assets/medsi/case-previews/ru/23-ehr-summary.webp?v=rows-2", "alt": "Резюме ЭМК в обновлённом интерфейсе", "cap": "", "w": 100}
             ]
           }
         ]
@@ -2226,7 +2226,8 @@ const CURRENT = "medsi";
                 "width": 2884,
                 "height": 4643,
                 "alt": "Pharmacy, doctor home visit and lab test carts before and after the redesign",
-                "cap": ""
+                "cap": "",
+                "w": 100
               }
             ]
           }
@@ -2449,7 +2450,7 @@ const CURRENT = "medsi";
             "comparison": true,
             "imgs": [
               {"src": "assets/medsi/case-previews/en/16-ehr-summary-before.webp", "alt": "Legacy EHR summary", "cap": "", "w": 100},
-              {"src": "assets/medsi/case-previews/en/23-ehr-summary.webp?v=lines-1", "alt": "Redesigned EHR summary", "cap": "", "w": 100}
+              {"src": "assets/medsi/case-previews/en/23-ehr-summary.webp?v=rows-2", "alt": "Redesigned EHR summary", "cap": "", "w": 100}
             ]
           }
         ]
@@ -2679,8 +2680,8 @@ const caseVideos = {
     label: {ru:"Демонстрация расписания", en:"Schedule walkthrough"}
   },
   dashboard: {
-    source: "assets/medsi/ehr-motion-preview.mp4?v=visit-notes",
-    poster: "assets/medsi/ehr-motion-poster.jpg",
+    source: "assets/medsi/ehr-motion-preview.mp4?v=dashboard-loop-2",
+    poster: "assets/medsi/ehr-motion-poster.jpg?v=dashboard-loop-2",
     label: {ru:"Как врач дополняет и сохраняет запись о приёме", en:"Completing and saving a visit note"}
   }
 };
