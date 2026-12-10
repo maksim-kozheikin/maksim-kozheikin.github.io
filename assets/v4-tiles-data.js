@@ -42,7 +42,7 @@ const V4_TILES = {
   "w:medsi-cab":[{w:8,h:5,video:"assets/medsi/schedule-loop.mp4?v=in-window-notices",poster:"assets/medsi/schedule-loop-poster.png?v=in-window-notices",videoMobile:"assets/medsi/schedule-loop-720.mp4?v=in-window-notices"}],
   "w:medsi-app":[{w:4,h:5,video:"assets/medsi/diagnostics-closed-loop-v9.mp4",poster:"assets/medsi/diagnostics-closed-loop-v6-poster.jpg"}],
   "w:medsi-pharm":[{w:4,h:5,video:"assets/medsi/pharmacy-checkout/pharmacy-preview-paid-check.mp4",poster:"assets/medsi/pharmacy-checkout/pharmacy-poster.jpg"}],
-  "w:medsi-ehr":[{w:8,h:5,video:"assets/medsi/ehr-motion-preview.mp4?v=visit-notes",poster:"assets/medsi/ehr-motion-poster.jpg"}],
+  "w:medsi-ehr":[{w:8,h:5,video:"assets/medsi/ehr-motion-preview.mp4?v=dashboard-loop-2",poster:"assets/medsi/ehr-motion-poster.jpg?v=dashboard-loop-2"}],
   "w:sber-video":[{w:8,h:5,video:"assets/sberlegal-demo-720.mp4",poster:"assets/sberlegal-demo-poster.jpg"}],
   "w:sber-app":[{w:7,h:4,motion:"sber-app"}],
   "w:wb-seller":[{w:12,h:2}],
