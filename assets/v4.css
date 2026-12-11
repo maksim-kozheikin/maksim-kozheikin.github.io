@@ -638,6 +638,8 @@ html body .head-sep,html body .block.group::before{height:1px;background:var(--l
 .v4-video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 /* Keep the native controls readable on the light case videos without the black gradient. */
 video[data-autoplay][controls]::-webkit-media-controls-panel{background-image:none!important;filter:invert(1)}
+video[data-autoplay][controls]::-webkit-media-controls-mute-button,
+video[data-autoplay][controls]::-webkit-media-controls-volume-slider{display:none!important}
 @media (max-width:640px){.v4-video-wrap{border-radius:24px}}
 @media (max-width:640px){.m-tile:has(.m-video){grid-row:span 3}.m-img.m-video video{object-fit:contain}}
 
