@@ -290,6 +290,12 @@ a.row[aria-current="page"] .row-arr{color:var(--accent)}
   border-radius:clamp(24px, 4vw, 40px);
   background:#F4EFEC;
 }
+.case-video-mobile {
+  width:min(100%,560px);
+  aspect-ratio:4 / 5;
+  object-fit:contain;
+  margin:24px auto 0;
+}
 .block-num{font-size:var(--eyebrow);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .block-title{font-weight:700;font-size:var(--h2);letter-spacing:-.02em;margin-top:8px;line-height:1.2}
 .block-lead{color:var(--muted);margin-top:10px;max-width:60ch}
@@ -740,6 +746,7 @@ const CURRENT = "medsi";
       },
       {
         "a": "flow",
+        "video": "diagnostics",
         "title": "Флоу записи",
         "lead": "",
         "subs": [
@@ -944,6 +951,7 @@ const CURRENT = "medsi";
       },
       {
         "a": "pharmacy",
+        "video": "pharmacy",
         "title": "Аптека",
         "lead": "",
         "subs": [
@@ -1826,6 +1834,7 @@ const CURRENT = "medsi";
       },
       {
         "a": "flow",
+        "video": "diagnostics",
         "title": "Booking flow",
         "lead": "",
         "subs": [
@@ -2029,6 +2038,7 @@ const CURRENT = "medsi";
       },
       {
         "a": "pharmacy",
+        "video": "pharmacy",
         "title": "Pharmacy",
         "lead": "",
         "subs": [
@@ -2673,6 +2683,18 @@ function renderNav(){
 }
 
 const caseVideos = {
+  diagnostics: {
+    source: "assets/medsi/diagnostics-closed-loop-v9.mp4",
+    poster: "assets/medsi/diagnostics-closed-loop-v6-poster.jpg",
+    beforeScreens: true,
+    label: {ru:"Запись на диагностику в приложении SmartMed", en:"Booking a diagnostic test in the SmartMed app"}
+  },
+  pharmacy: {
+    source: "assets/medsi/pharmacy-checkout/pharmacy-preview-paid-check.mp4",
+    poster: "assets/medsi/pharmacy-checkout/pharmacy-poster.jpg",
+    beforeScreens: true,
+    label: {ru:"Покупка в аптеке — от выбора товаров до получения заказа", en:"Pharmacy purchase — from choosing products to collecting the order"}
+  },
   schedule: {
     source: "assets/medsi/schedule-loop.mp4?v=in-window-notices",
     mobile: "assets/medsi/schedule-loop-720.mp4?v=in-window-notices",
@@ -2687,6 +2709,13 @@ const caseVideos = {
 };
 
 function renderBlock(b, num){
+  const video = caseVideos[b.video];
+  const demo = video ? `
+    <video class="case-video${video.beforeScreens ? " case-video-mobile" : ""}" data-autoplay muted loop playsinline controls preload="none"
+      poster="${video.poster}" aria-label="${video.label[L]}">
+      ${video.mobile ? `<source src="${video.mobile}" type="video/mp4" media="(max-width: 640px)">` : ""}
+      <source src="${video.source}" type="video/mp4">
+    </video>` : "";
   const meta = b.meta ? `<div class="meta">
     ${b.meta.map(([h,v])=>`<div><h4>${h}</h4><p class="dim">${v}</p></div>`).join("")}
     ${b.goals?`<div><h4>${L==="ru"?"Цели":"Goals"}</h4>${b.goals.map(g=>`<span class="goal">✓ ${g}</span><br>`).join("")}</div>`:""}
@@ -2744,7 +2773,7 @@ function renderBlock(b, num){
     return `<div class="sub"${s.gap!=null?` style="margin-top:${s.gap}px"`:""}>
       ${s.ti ? `<h3 class="sub-title">${s.ti}</h3>` : ""}
       ${s.note?`<p class="sub-note">${s.note}</p>`:""}
-      ${cards}${results}${imgs}${shots}${monitor}
+      ${cards}${results}${video?.beforeScreens && s === b.subs.find(sub => sub.imgs) ? demo : ""}${imgs}${shots}${monitor}
       ${s.caption?`<p class="caption">${s.caption}</p>`:""}
     </div>`;
   }).join("");
@@ -2757,19 +2786,11 @@ function renderBlock(b, num){
     ? `<div class="gallery">${Array.from({length:b.gallery},(_,i)=>
         `<div class="shot">${L==="ru"?"Макет":"Screen"} ${i+1}</div>`).join("")}</div>` : "";
 
-  const video = caseVideos[b.video];
-  const demo = video ? `
-    <video class="case-video" data-autoplay muted loop playsinline controls preload="none"
-      poster="${video.poster}" aria-label="${video.label[L]}">
-      ${video.mobile ? `<source src="${video.mobile}" type="video/mp4" media="(max-width: 640px)">` : ""}
-      <source src="${video.source}" type="video/mp4">
-    </video>` : "";
-
   return `<section class="block${b.group?" group":""}" id="${b.a}"${b.gap!=null?` style="margin-top:${b.gap}px"`:""}>
     ${num ? `<div class="block-num">${num}</div>` : ""}
     <h2 class="block-title">${b.title}</h2>
     ${b.lead ? `<p class="block-lead">${b.lead}</p>` : ""}
-    ${tags}${meta}${subs}${gallery}${demo}
+    ${tags}${meta}${subs}${gallery}${video?.beforeScreens ? "" : demo}
   </section>`;
 }
 
