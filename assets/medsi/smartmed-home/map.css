@@ -1,0 +1,34 @@
+@import "../smartmed-diagnostics/radii.css";
+@import "../smartmed-diagnostics/chips.css";
+
+/* The map storyboard is already scaled from the 375pt design to 224px. */
+:root { --sm-unit: calc(224px / 375); --smartmed-chip-unit: var(--sm-unit); }
+.ph-pin-count { --smartmed-label-adjust: .5; }
+[data-name="Status Bar"], [data-name="Home Indicator"] { visibility:hidden; }
+.ph-stock-sheet [data-name="ContainerBottomSheet"], [data-name="BottomPanel Map"] {
+  border-radius:var(--sm-radius-sheet) var(--sm-radius-sheet) 0 0 !important;
+}
+.ph-stock-sheet [data-name="Order list"] { border-radius:var(--sm-radius-card) !important; }
+[data-name="BottomPanel Map"], [data-name="Chips"] { width:224px !important; }
+[data-name="Container Нижняя шторка"] { z-index:2; bottom:0 !important; }
+[data-name="Nav Bar"] { z-index:3; }
+[data-name="Chips"] > .smartmed-chip { padding:0; gap:0; }
+.ph-sheet-chips .smartmed-chip {
+  --chip-font-size:13;
+  --chip-line-height:18;
+  padding-block:0;
+  gap:3px;
+}
+.ph-sheet-chips .smartmed-chip:is(.bonus,.medium) { --chip-weight:500; }
+.ph-sheet-chips .smartmed-chip.bonus { --chip-background:#ffd644; }
+.ph-sheet-chips .smartmed-chip img { width:calc(16 * var(--sm-unit)); height:calc(16 * var(--sm-unit)); }
+.ph-sheet-chips .smartmed-chip .ph-chip-label { translate:none; }
+/* The collapsed state exposes the summary alone. Keep the rows in the height calculation. */
+:root[data-view="details"] [data-name="Order list"] [data-name="item"] { visibility:hidden; }
+.ph-stock-sheet [data-name="BottomPanel Choice"] { translate:0 !important; }
+.ph-map-zoom img { transition:none; }
+/* Keep all the controls above the edge of the half-open sheet. */
+[data-node-id="2648:117383"] { translate:0 -13px; }
+/* Pan the map and the pin together as the sheet expands. */
+:root[data-view="stock"] :is(.ph-map-zoom img,.ph-primary-pin-detail) { transform:translateY(-30px) scale(var(--map-zoom,1)); }
+:root[data-view="stock"] [data-node-id="2648:117383"] { visibility:hidden; }

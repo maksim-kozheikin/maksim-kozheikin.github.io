@@ -253,11 +253,15 @@
 
 .payment-status-icons {
   display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
   flex: none;
   border-radius: 50%;
   background: var(--paper);
 }
 .payment-status-icons > * { grid-area: 1 / 1; }
+.payment-status-icons .payment-paid { display: block; width: 40px; height: 40px; }
 .payment-unpaid { transition: opacity 180ms cubic-bezier(.23, 1, .32, 1); }
 .payment-paid path {
   stroke-dasharray: 1;

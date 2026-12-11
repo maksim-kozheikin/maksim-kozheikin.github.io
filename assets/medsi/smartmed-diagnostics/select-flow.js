@@ -84,3 +84,8 @@ searchButton.addEventListener('click', () => {
   searchButton.setAttribute('aria-expanded', String(!search.hidden));
   if (!search.hidden) search.querySelector('input').focus();
 });
+
+window.addEventListener('load', async () => {
+  await document.fonts.ready;
+  SmartMedAlignment.doctorCards();
+}, {once:true});

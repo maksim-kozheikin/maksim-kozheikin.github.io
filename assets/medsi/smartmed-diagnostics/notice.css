@@ -1,0 +1,17 @@
+/* Shared 375 px notice, including the optional circular dismiss button. */
+.smartmed-notice {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  font: 500 12px/16px MTS Sans, sans-serif;
+}
+.smartmed-notice > img, .smartmed-notice > svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}

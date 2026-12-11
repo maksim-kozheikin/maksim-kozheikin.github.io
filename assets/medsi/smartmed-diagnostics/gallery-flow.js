@@ -132,6 +132,7 @@ window.flowReady=(async()=>{
     await styled;
     await Promise.all([...doc.images].map(img=>img.decode()));
     await doc.fonts.ready;
+    if(type==='select')doc.defaultView.SmartMedAlignment.doctorCards(doc);
   }));
   await Promise.all([...document.images].map(img=>img.decode()));
 })();
