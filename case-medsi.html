@@ -287,6 +287,7 @@ a.row[aria-current="page"] .row-arr{color:var(--accent)}
   width:100%;
   aspect-ratio:16 / 9;
   margin-top:24px;
+  scroll-margin-top:20px;
   border-radius:clamp(24px, 4vw, 40px);
   background:#F4EFEC;
 }
@@ -2714,7 +2715,7 @@ const caseVideos = {
 function renderBlock(b, num){
   const video = caseVideos[b.video];
   const demo = video ? `
-    <video class="case-video${video.beforeScreens ? " case-video-mobile" : ""}" data-autoplay muted loop playsinline controls preload="none"
+    <video id="${b.a}-video" class="case-video${video.beforeScreens ? " case-video-mobile" : ""}" data-autoplay muted loop playsinline controls preload="none"
       poster="${video.poster}" aria-label="${video.label[L]}">
       ${video.mobile ? `<source src="${video.mobile}" type="video/mp4" media="(max-width: 640px)">` : ""}
       <source src="${video.source}" type="video/mp4">
