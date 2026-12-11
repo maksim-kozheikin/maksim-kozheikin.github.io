@@ -41,6 +41,7 @@
   color: #fff;
 }
 .smartmed-chip[data-chip="bonus"] { --chip-background: #ffd644; }
+.smartmed-chip[data-chip="bonus"][data-bonus-kind="text"] { --smartmed-label-adjust: 1; }
 .smartmed-chip img { display: block; flex: none; width: calc(12 * var(--chip-unit)); height: calc(12 * var(--chip-unit)); }
 .smartmed-chip[data-chip="bonus"] img { width: calc(10 * var(--chip-unit)); height: calc(10 * var(--chip-unit)); }
 .smartmed-chip .smartmed-chip-currency { width: 8px; height: 7.656px; }

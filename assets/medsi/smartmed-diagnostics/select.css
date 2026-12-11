@@ -1,4 +1,5 @@
 @import "doctor-card.css";
+@import "notice.css";
 
 /* SmartMed source geometry is 375 px wide. Scale the complete screen only at the render boundary. */
 @font-face {

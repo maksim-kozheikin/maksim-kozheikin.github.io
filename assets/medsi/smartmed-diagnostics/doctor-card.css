@@ -1,5 +1,6 @@
 /* Shared doctor card, authored at 375 px. Change data in doctor-card.js. */
 .premium {
+  --card-radius: 16px;
   margin-top: var(--local-time-gap);
   margin-bottom: 8px;
   border-radius: var(--card-radius);
@@ -17,13 +18,14 @@
 }
 .premium .doctor-card { box-shadow: 0 0 0 1px #ded8d9b8; }
 .doctor-card {
+  --card-radius: 16px;
   background: var(--white);
   border-radius: var(--card-radius);
 }
 .doctor {
   display: flex;
   min-height: 64px;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   padding: 12px;
 }
@@ -47,7 +49,6 @@
 }
 .doctor h2 { font-size: 16px; line-height: 22px; white-space: nowrap; }
 .results > .doctor-card .doctor p { color: var(--subtle); }
-.results > .doctor-card .doctor h2 { transform: translate(0.203px, 0.406px); }
 .doctor p { color: #868686; transform: translateY(2.031px); }
 .doctor .forward { flex: none; align-self: center; width: 16px; height: 16px; margin: 0 0 0 auto; transform: rotate(-90deg); }
 .appointment { position: relative; padding: 12px 12px 11.5px; }

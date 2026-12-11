@@ -105,7 +105,7 @@ window.statusesReady = (async () => {
     detail.textContent=(online || (!ru && state === 'paid') ? general : specialty)+t(' • Стаж 12 лет',' • 12 YOE');
     description.append(name,detail);
     const arrow=document.createElement('img');
-    arrow.src=media+'prepare-arrow.svg';
+    arrow.src=pharmacy+'171075-imgArrowRight16Px.svg';
     arrow.alt='';
     doctor.replaceChildren(photo,description,arrow);
     field(person, t('Пациент', 'Patient'), patient);

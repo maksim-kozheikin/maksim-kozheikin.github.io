@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartMed · Главная</title>
+<link rel="stylesheet" href="assets/medsi/smartmed-diagnostics/select.css">
+<link rel="stylesheet" href="assets/medsi/smartmed-diagnostics/entry.css">
+<link rel="stylesheet" href="assets/medsi/smartmed-diagnostics/chips.css">
+<link rel="stylesheet" href="assets/medsi/smartmed-home/home.css">
+<script src="assets/medsi/smartmed-home/tabs.js"></script>
+<script src="assets/medsi/smartmed-diagnostics/optical-alignment.js"></script>
+</head>
+<body class="home-preview">
+<main class="home">
+  <div class="entry home-content">
+    <div class="entry-scroll">
+      <div class="stories" aria-label="Истории">
+        <div class="story gift"><span data-en="Play and|get gifts!">Играйте<br>и получайте<br>подарки!</span></div>
+        <div class="story vitamin" lang="ru"><span>Анализ на<br>Витамин D</span></div>
+        <div class="story vegetables" lang="ru"><span>Веганство<br>вредно?</span></div>
+        <div class="story consultations" lang="en"><span>Free<br>consultations</span></div>
+        <div class="story calendar"><span data-en="Track your|period from|the app">Отслеживайте<br>цикл в<br>приложении</span></div>
+        <div class="story calendar" lang="en" aria-hidden="true"></div>
+      </div>
+      <div class="entry-feed">
+        <section class="entry-section bill">
+          <div>
+            <h2 data-en="Pay your bill online">Оплатите счёт онлайн</h2>
+            <p data-en="Don't waste time in line and pay your bill|through the app">Не тратьте время в очереди и оплатите<br>счёт через приложение</p>
+          </div>
+          <img alt="" src="assets/medsi/smartmed-home/invoice.webp">
+        </section>
+        <section class="entry-section prescriptions">
+          <div class="section-title"><h2 data-en="Assigned to you">Назначенные вам</h2><span data-en="All">Все</span></div>
+          <div class="prescribed">
+            <img src="assets/medsi/pharmacy-checkout/media/169193-imgImage40.png" alt="">
+            <img src="assets/medsi/pharmacy-checkout/media/169193-imgImage37.png" alt="">
+            <img src="assets/medsi/pharmacy-checkout/media/169193-imgImage38.png" alt="">
+            <img src="assets/medsi/pharmacy-checkout/media/169193-imgImage36.png" alt="">
+            <img src="assets/medsi/pharmacy-checkout/media/169193-imgImage39.png" alt="">
+            <span class="smartmed-chip ph-count" data-chip="account"><span class="smartmed-chip-label">+4</span></span>
+          </div>
+        </section>
+        <section class="entry-section packages">
+          <div class="section-title"><h2 data-en="Service packages">Пакеты услуг</h2></div>
+          <div class="package-list">
+            <div class="package">
+              <img src="assets/medsi/smartmed-home/consultation.webp" alt="">
+              <div><h3 data-en="Ask a doctor">Спроси врача 365</h3>
+                <p data-en="A year of unlimited online consultations at|a bargain price">Год безлимитных онлайн-консультаций<br>по выгодной цене</p></div>
+            </div>
+            <div class="package">
+              <img src="assets/medsi/smartmed-home/family.webp" alt="">
+              <div><h3 data-en="Service packages">Пакеты услуг</h3>
+                <p data-en="Online consultations">Онлайн-консультации</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="home-banner skin">
+          <svg class="banner-icon" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M14 11q2 0 4.6 2 2-1 4.5 0l3-2.5q1 2.7.5 6l-2.2 1.3-3.1-1.6-3.2 1.6v-2.1l-.1 4.2 3.2 1.3 2.7-2 2.4 1.2 3.2-1.5Q24 27.1 15.6 29.5l.4-5.8q-4.1-.7-5.6-4.6H15z"/></svg>
+          <div><h3 data-en="Skinive Mole Check">Проверка родинок Skinive</h3>
+            <p data-en="With the help of computer vision and AI">С помощью компьютерного зрения</p></div>
+        </section>
+        <section class="home-banner activity">
+          <svg class="banner-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="22.6" cy="12.6" r="2" fill="currentColor"/>
+            <path d="M16 17.5q2-3 5.2-1.2l3.2 2.1h3m-6.7-1.9-2 5 3.4 2.4 2.1 4.6m-7.5-6.6-1.8 2.3h-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <div><h3 data-en="My activity">Моя активность</h3>
+            <p data-en="7500 steps out of 10000">7500 шагов из 10000</p></div>
+          <div class="activity-meter"><svg viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="20" opacity=".45"/>
+            <circle cx="22" cy="22" r="20" pathLength="100" stroke-dasharray="75 25" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+          </svg>75%</div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+window.homeReady=(async()=>{
+  const lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ru';
+  document.documentElement.lang=lang;
+  const home=document.querySelector('.home');
+  for(const story of home.querySelectorAll('.story[lang]'))if(story.lang!==lang)story.remove();
+  if(lang==='en'){
+    document.title='SmartMed · Main';
+    home.querySelector('.stories').setAttribute('aria-label','Stories');
+    for(const node of home.querySelectorAll('[data-en]')){
+      const lines=node.dataset.en.split('|');
+      node.replaceChildren(lines.shift());
+      for(const line of lines)node.append(document.createElement('br'),line);
+    }
+  }
+  const booking=await loadBookingComponents();
+  const entry=home.querySelector('.entry');
+  entry.prepend(createSmartMedStatus());
+  const service=booking.querySelector('.entry-online').cloneNode(true);
+  if(lang==='ru')service.lastChild.data='Онлайн-консультация';
+  entry.querySelector('.entry-feed').append(service);
+  await addSmartMedTabs(home,booking,0,lang);
+  const scroll=home.querySelector('.entry-scroll');
+  scroll.onscroll=()=>{
+    entry.toggleAttribute('data-scrolled',scroll.scrollTop>0);
+    home.querySelector('.entry-nav').toggleAttribute('data-scroll-end',scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<1);
+  };
+  await Promise.all([...document.images].map(img=>img.decode()));
+  await document.fonts.ready;
+  for(const row of home.querySelectorAll('.section-title')){
+    const label=row.querySelector('span'),title=row.querySelector('h2');
+    if(label&&title)SmartMedAlignment.centerLabel(label,row,title);
+  }
+})();
+</script>
+</body>
+</html>

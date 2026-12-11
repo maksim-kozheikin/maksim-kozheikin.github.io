@@ -38,4 +38,5 @@ window.cardReady=(async()=>{
   });
   await Promise.all([...document.images].map(image=>image.decode()));
   await document.fonts.ready;
+  SmartMedAlignment.doctorCards();
 })();

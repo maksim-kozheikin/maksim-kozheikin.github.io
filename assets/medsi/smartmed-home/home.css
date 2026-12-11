@@ -1,0 +1,68 @@
+/* Approved 375 pt SmartMed components, rendered at the 414 pt case-study width. */
+.home-preview{background:#f4efec;padding:24px 0}
+.home-preview .home{position:relative;width:414px;height:1052px;overflow:hidden;border-radius:26.5px;zoom:min(1,calc(100vw / 414px))}
+.home-content.entry{--entry-scale:1.104;height:calc(1052px / 1.104);position:relative;overflow:hidden;
+  background:linear-gradient(164deg,#f6f6f6,#d4d4d4) 0 0/100% 235px no-repeat var(--paper)}
+.home-content .entry-feed{gap:8px;margin-top:11px;padding-bottom:100px}
+.home-content .entry-section{box-shadow:0 4px 18px #0000000a}
+.home-content .stories,.home-content .package-list{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.home-content .stories{padding:60px 16px 0;scroll-padding-left:16px}
+.home-content:lang(en) .stories{padding-top:58.85px}
+.story{position:relative;isolation:isolate;flex:0 0 108px;height:108px;padding:8px;display:flex;align-items:end;
+  overflow:hidden;border:2px solid #85dfdc;border-radius:var(--sm-radius-upper);box-shadow:inset 0 0 0 2px white;
+  color:white;font:500 12px/14px MTS Sans,sans-serif;scroll-snap-align:start}
+.story span{position:relative;bottom:1.55px;padding:0 2px;z-index:1}
+.story::before,.story::after{content:'';position:absolute;inset:2px;z-index:-1;border-radius:13px;overflow:hidden}
+.story::before{background:var(--art) center top / 100% auto no-repeat,var(--base)}
+.gift{--art:url(gift.webp);--base:linear-gradient(111deg,#4cadb6 25%,#214750 65%,#233d44)}
+.gift:lang(ru){--art:url(gift-ru.webp)}
+.gift:lang(ru)::after{mask-image:linear-gradient(transparent 44%,black 51%)}
+.gift::after{background:linear-gradient(75deg,transparent 30%,#3b5559 31%,#4a6061 54%,#747874 55%,#687171 65%,#1e4046 66%,#30555c 67%,#29454e 86%,#1d363e 87%);
+  mask-image:linear-gradient(transparent 48%,black 64%)}
+.vitamin{--art:url(vitamin.webp);--base:linear-gradient(#66dacb,#13a7a3)}
+.vitamin::after{background:url(vitamin-edge.webp) right bottom/29.5% 36.6% no-repeat}
+.vegetables{--art:url(vegetables.webp);--base:linear-gradient(#dbe798,#90b859)}
+.consultations{--art:url(consultations.webp);--base:linear-gradient(90deg,#24c48c,#16c8c0)}
+.calendar{--art:url(calendar.webp);--base:linear-gradient(100deg,#d94e64,#a42954)}
+.calendar span{font-size:11.5px;line-height:15px;bottom:-4px}
+.home-content .bill{display:flex;align-items:center;justify-content:space-between}
+.bill p{margin-top:8px;font-size:12px;line-height:16.375px;color:var(--muted)}
+.bill img{width:47px;height:50px;object-fit:contain;flex:none;margin-right:-1px}
+.section-title{display:flex;align-items:center;gap:6px}
+.section-title h2{margin-right:auto}
+.section-title span{font:500 12px/16px MTS Sans,sans-serif;color:var(--subtle)}
+.section-title::after,.home-banner::after{content:'';width:16px;height:16px;flex:none;
+  background: url(../pharmacy-checkout/media/169193-imgIconContainer16Px.svg) center/contain no-repeat}
+.section-title::after{margin-right:-4px}
+.prescribed{display:flex;align-items:center;gap:8px;margin-top:8px}
+.prescribed>img{width:40px;height:40px;object-fit:contain;border-radius:12px}
+.prescribed>img:nth-child(2),.prescribed>img:nth-child(3),.prescribed>img:nth-child(5){padding:2px}
+.prescribed .ph-count{background:var(--paper);min-width:35px;padding-inline:0}
+.prescribed .ph-count .smartmed-chip-label{transform:none}
+.package-list{margin:16px -16px 0 0;padding-right:16px}
+.package{background:var(--paper);border-radius:12px;overflow:hidden;flex:0 0 300px;color:#001728;scroll-snap-align:start}
+.package>img{width:100%;height:120px;object-fit:cover}
+.package>div{padding:12px 16px}
+.home-content h3{margin:0;font:500 17px/24px MTS Sans,sans-serif}
+.package p{margin-top:4px;color:#6b7680;font:400 14px/20px MTS Sans,sans-serif}
+.home-banner{display:flex;align-items:center;gap:12px;color:#fff;border-radius:var(--sm-radius-card);padding:12px;height:65px;margin-top:2.8px}
+.home-banner p{font:500 12px/16px MTS Sans,sans-serif;margin-top:1px}
+.home-banner::after{margin-left:auto;filter:brightness(0) invert(1);width:16px;margin-right:-2px}
+.skin{background:linear-gradient(95deg,#9f3cda,#c376f1)}
+.activity{background:linear-gradient(95deg,#379fdd,#7bdfe6)}
+.banner-icon{background:#ffffff30;flex:none;width:40px;height:40px;border-radius:10px}
+.activity .banner-icon{background:#ffffff50}
+.activity-meter{position:relative;margin-left:auto;display:grid;place-items:center;width:44px;height:44px;font:500 11px/16px MTS Sans,sans-serif}
+.activity-meter svg{position:absolute;inset:0;fill:none;stroke:white;stroke-width:3.2px}
+.activity::after{margin-left:0}
+.home-content .entry-online{margin-top:2.8px}
+
+/* Common tab geometry and material for home, pharmacy and booking. */
+.entry-nav{zoom:1.104;z-index:1;padding-top:3px;line-height:normal;
+  display:grid;grid-template-columns:75fr 67fr 91fr 67fr 75fr}
+.entry-nav::before{background:rgb(255 255 255 / 84%);backdrop-filter:blur(12px)}
+.pharmacy .entry-nav::before{content:none}
+.entry-nav span{white-space:nowrap;min-width:0;gap:0;grid-template-rows:28px 16px;
+  align-items:center;font-size:12px;line-height:16px}
+.entry-nav img:not(.entry-avatar){width:28px;height:28px}
+.entry-home{zoom:1.104;z-index:2}

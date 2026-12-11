@@ -1,0 +1,81 @@
+@import "../smartmed-diagnostics/radii.css";
+
+body { display:block; height:auto; padding:24px 0; overflow:auto; background:#f4efec; }
+.comparison { position:relative; width:1817px; height:894px; margin:auto; zoom:min(1,calc(100vw / 1817px)); }
+body.capture { padding:0; background:transparent; overflow:hidden; }
+.capture .comparison { margin:0; zoom:1; }
+/* The two 375pt artboards have the same 4× frame as the archived pair. */
+.comparison .phone {
+  --content-width:100%; position:absolute; top:.25px; width:375px; height:811.55px;
+  transform:scale(calc(413 / 375)); transform-origin:top left; border-radius:var(--sm-radius-sheet);
+  font:400 16px/22px 'MTS Sans',sans-serif;
+}
+.phone.product { left:960.25px; background:linear-gradient(white 279px,#f6f6f6 412px); }
+.phone.subscription { left:1404px; background:linear-gradient(white 224px,#f6f6f6 396px); }
+.phone .status { position:absolute; inset:0 0 auto; height:44px; z-index:2; }
+.phone .home-indicator { z-index:5; width:135px; height:5px; bottom:8.5px; }
+.phone .summary {
+  position:relative; margin:0 16px; padding:16px; background:white;
+  box-shadow:0 1px 16px rgb(0 0 0 / 7%); border-radius:var(--sm-radius-upper);
+}
+.phone h1 { top:1px; font:500 22px/28px 'MTS Sans',sans-serif; }
+.product:lang(en) h1 { top:0; }
+.phone .subtitle, .phone .manufacturer, .description p, .sku span, .offer-price s { color:#717171; }
+.subtitle { margin-top:8px; }
+.offer-price { display:flex; align-items:baseline; gap:10px; margin-top:15px; font-size:20px; line-height:28px; }
+.offer-price strong { font-size:20px; line-height:28px; }
+.perks { display:flex; gap:6px; align-items:center; margin-top:14px; }
+.perks .smartmed-chip { --chip-font-size:14; --chip-line-height:20; --chip-padding-inline:10; padding-block:2px; }
+.perks .smartmed-chip[data-chip="bonus"] { --chip-padding-inline:11; }
+.perks .smartmed-chip[data-chip="bonus"] img { width:12px; height:12px; transform:none; }
+@supports (text-box: trim-both cap alphabetic) {
+  .perks .smartmed-chip .smartmed-chip-label { display:block; text-box:trim-both cap alphabetic; transform:translateY(calc(.35em - .5cap)); }
+}
+.perks .discount { color:white; background:linear-gradient(100deg,#4db5ff,#90d4ff); }
+.perks .availability { color:var(--teal); background:#e8f9fa; letter-spacing:.1px; }
+.product-gallery { position:relative; height:279px; }
+.product-actions { position:absolute; inset:44px 16px auto 22px; height:44px; display:flex; align-items:center; justify-content:space-between; }
+.product-actions > * { width:24px; height:24px; }
+.favorite { background:var(--teal); mask:url('../pharmacy-checkout/media/169338-imgFavorite24Px.svg') center / contain no-repeat; }
+.pack { position:absolute; left:44px; top:72.5px; width:287px; height:205px; }
+.pagination { position:absolute; bottom:16px; width:100%; display:flex; gap:8px; justify-content:center; }
+.pagination i { display:block; width:4px; height:4px; border-radius:4px; background:#d9d9d9; }
+.pagination i:first-child { width:12px; background:var(--teal); }
+.manufacturer { font-size:13px; line-height:18px; margin-bottom:8px; }
+.product .subtitle { font-size:15.6px; line-height:22px; }
+.product .offer-price { margin-top:16px; }
+.product .perks { margin-top:13.5px; }
+.offer-price small { font-size:15px; line-height:20px; }
+.offer-price s { position:relative; font-size:15px; line-height:20px; text-decoration:none; }
+.offer-price s::after { content:""; position:absolute; inset:48% 0 auto; height:1px; background:currentColor; transform:rotate(-6deg); }
+.prescription { margin:12px 16px; }
+.description { margin:0 16px; padding:16px 16px 140px; border-radius:var(--sm-radius-card); background:white; }
+.description h2 { font-size:17px; line-height:24px; }
+.description p { margin:7px 0 12px; font-size:13px; line-height:18px; }
+.sku { font-size:17px; }
+.sku span { font-size:15px; }
+.product:lang(en) .product-gallery { height:297.5px; }
+.product:lang(en) .pack { top:79.5px; height:197px; }
+.product:lang(en) .subtitle { font-size:13px; line-height:18px; }
+.product:lang(en) .offer-price { margin-top:15px; }
+.product:lang(en) .description p { font-size:15px; line-height:20px; }
+.phone .ph-cart-footer { display:flex; align-items:center; gap:16px; padding:12px 16px 0; box-shadow:0 -3px 12px rgb(0 0 0 / 5%); }
+.product .ph-cart-footer { height:102.75px; align-items:flex-start; }
+.quantity { display:flex; align-items:center; justify-content:space-between; width:132px; height:44px; padding-inline:10px; background:#e0e0e0; border-radius:8px; font-size:14px; }
+.quantity svg { width:24px; height:24px; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.product .ph-cart-link { display:flex; justify-content:space-between; flex:1; height:44px; padding-inline:16px; font:500 17px/24px 'MTS Sans',sans-serif; }
+.product .ph-cart-link [data-total] { font-size:15px; line-height:20px; }
+.consultation { position:absolute; top:0; width:100%; height:228px; }
+.dismiss { position:absolute; z-index:1; top:53px; right:16px; width:24px; height:24px; border-radius:50%; background:rgb(255 255 255 / 28%); }
+.dismiss img { width:100%; height:100%; filter:brightness(0) invert(1); }
+.subscription .summary { margin-top:196px; }
+.subscription .subtitle { font-size:17px; line-height:22px; }
+.subscription .smartmed-chip { letter-spacing:.1px; }
+.benefits { padding:24px 16px 150px; margin-top:12px; background:white; border-radius:var(--sm-radius-sheet) var(--sm-radius-sheet) 0 0; }
+.benefits h2 { font-size:20px; line-height:28px; }
+.benefits ul { margin:9px 0 24px; padding-left:25.5px; font-size:17px; line-height:24px; }
+.benefits li::marker { font-size:14px; }
+.benefits li + li { margin-top:8px; }
+.subscription .ph-cart-footer { height:148px; flex-direction:column; gap:8px; background:rgb(255 255 255 / 95%); }
+.subscription button:not(.dismiss) { width:100%; height:44px; font-size:17px; line-height:24px; font-weight:500; border-radius:4px; }
+.promo { color:var(--teal); }

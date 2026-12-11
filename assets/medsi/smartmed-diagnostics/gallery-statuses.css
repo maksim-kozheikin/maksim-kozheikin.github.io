@@ -32,7 +32,7 @@ body.capture{background:transparent;padding:0;overflow:hidden;justify-items:star
 .booking-status-row{font-size:16px;line-height:22px}
 .booking-status-row+.booking-status-row::before,.exam-field::before{height:0.542px;background:#ebebeb}
 .booking-status .booking-primary{border-radius:8px}
-.booking-status-row>img{align-self:flex-start}
+.booking-status-row>img{align-self:center;flex:none}
 .booking-status-row+.booking-status-row p{top:0}
 .completed .payment-paid path{stroke:var(--subtle)}
 .cancelled .booking-status{display:flex;align-items:center;flex-direction:column;padding:24px 0}
@@ -44,16 +44,16 @@ body.capture{background:transparent;padding:0;overflow:hidden;justify-items:star
 .cancel-appointment{color:#e30611}
 .booking-phone .arrow{width:16px;height:16px}
 .rate,.links button,.assigned h2,.assigned>div{display:flex;align-items:center;justify-content:space-between}
-.rate{height:52px;margin:12px auto 0;width:var(--content-width);padding-inline:var(--gutter) 8.123px;background:white;font-size:14px;font-weight:500}
+.rate{height:52px;margin:12px auto 0;width:var(--content-width);padding-inline:var(--gutter) 12px;background:white;font-size:14px;font-weight:500}
 .rate span{display:flex;margin-left:auto;margin-right:10.83px;gap:2.031px}
 .rate span img{width:16px;height:16px}
 .links{display:grid;grid-template-columns:159fr 172fr;gap:12px}
-.links button,.assigned{background:white;padding:var(--gutter);margin-bottom:12px}
+.links button,.assigned{background:white;padding:var(--gutter) 12px var(--gutter) var(--gutter);margin-bottom:12px}
 .links button{height:57px}
 .links button,.assigned h2{font-size:17px;line-height:24px;font-weight:500}
 /* The SVG viewport must stay square after the storyboard is rasterized.
    As in chips.css, center the visible MTS Sans capitals on the icon axis. */
-.exam-note img,.clinic-address img,.links .arrow{flex:none;width:16.245px;height:16.245px;object-fit:contain}
+.exam-note img,.clinic-address img,.links .arrow{flex:none;width:16px;height:16px;object-fit:contain}
 .exam-note span,.links span{transform:translateY(.1em)}
 @supports (text-box:trim-both cap alphabetic){
   /* The 12pt regular cut rounds its baseline half a pixel above the 16pt glyph. */
@@ -75,7 +75,7 @@ body.capture{background:transparent;padding:0;overflow:hidden;justify-items:star
 .exam-note img{filter:brightness(.69)}
 [data-state="booked"] .physician{display:flex;align-items:center;min-height:74.188px}
 .physician .portrait{margin:0 12px 0 0}
-.physician>img{margin-inline:auto -4.061px;flex:none;width:24px}
+.physician>img{margin-inline:auto -4px;flex:none;width:16px;height:16px}
 .exam-field.physician dd{position:static}
 .physician dd{font-size:16px;line-height:22px}
 .physician small{display:block;font-size:13px;line-height:18px}

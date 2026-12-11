@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartMed · Аптека</title>
+<link rel="stylesheet" href="assets/medsi/smartmed-diagnostics/select.css">
+<link rel="stylesheet" href="assets/medsi/smartmed-diagnostics/entry.css">
+<link rel="stylesheet" href="assets/medsi/smartmed-home/home.css">
+<style>
+  body{display:block;background:#f4efec;padding:24px 0}
+  .comparison{position:relative;width:858px;height:1052px;margin:auto;zoom:min(1,calc(100vw / 858px))}
+  /* The Russian source has 8 transparent export pixels above the right phone. */
+  html:lang(ru) .comparison{height:1054px}
+  .pharmacy{position:absolute;right:0;bottom:0;width:414px;height:1052px;border-radius:26.5px;overflow:hidden}
+  .pharmacy iframe{display:block;width:375px;height:calc(1052px * 375 / 414);border:0;transform:scale(calc(414 / 375));transform-origin:top left}
+  .pharmacy .status{position:absolute;inset:0 0 auto;aspect-ratio:375/44;z-index:3}
+  body.capture{padding:0;background:transparent;overflow:hidden}
+  .capture .comparison{zoom:1;margin:0}
+</style>
+</head>
+<body>
+<main class="comparison" inert><article class="pharmacy"></article></main>
+<script src="assets/medsi/smartmed-diagnostics/gallery-reference.js"></script>
+<script src="assets/medsi/smartmed-home/tabs.js"></script>
+<script src="assets/medsi/smartmed-home/native-375.js"></script>
+<script src="assets/medsi/smartmed-home/pharmacy.js"></script>
+<script>
+window.pharmacyReady=(async()=>{
+  const params=new URLSearchParams(location.search);
+  const lang=params.get('lang')==='en'?'en':'ru';
+  document.documentElement.lang=lang;
+  if(lang==='en')document.title='SmartMed · Pharmacy';
+  document.body.classList.toggle('capture',params.has('capture'));
+  galleryReference(10,lang).mount(document.querySelector('.comparison'));
+  const screen=document.querySelector('.pharmacy');
+  const home=document.createElement('iframe');
+  home.title=lang==='en'?'Pharmacy':'Аптека';
+  const loaded=new Promise((resolve,reject)=>{
+    home.onload=()=>resolve(prepareSmartMedPharmacy(home.contentDocument,lang));
+    home.onerror=()=>reject(Error('Missing pharmacy home'));
+  });
+  home.src='assets/medsi/pharmacy-checkout/home.html?motion&state=filled';
+  screen.append(home,createSmartMedStatus());
+  await Promise.all([loaded,loadBookingComponents().then(booking=>addSmartMedTabs(screen,booking,1,lang))]);
+  await Promise.all([...document.images].map(img=>img.decode()));
+  await document.fonts.ready;
+})();
+</script>
+</body>
+</html>

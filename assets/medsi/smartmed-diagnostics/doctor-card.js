@@ -69,7 +69,7 @@
     if (data.onlineTimes?.length) {
       const online = node('div', 'online');
       const label = node('p');
-      label.append(image('12pxcardonline.svg'), data.onlineLabel || 'Online consultation');
+      label.append(image('12pxcardonline.svg'), node('span', '', data.onlineLabel || 'Online consultation'));
       online.append(label, slots(data.onlineTimes, 'Online consultation times'));
       appointment.append(online);
     }

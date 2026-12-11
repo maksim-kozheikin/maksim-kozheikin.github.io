@@ -1,0 +1,16 @@
+@import "../smartmed-diagnostics/radii.css";
+
+/* The pharmacy artboard uses 413.371px for the original 375pt layout. */
+:root { --sm-unit: calc(413.371px / 375); }
+.ph-home [data-node-id="2703:169110"] .bg-white { border-radius: var(--sm-radius-upper); }
+.ph-home .ph-feed::after { border-radius: var(--sm-radius-sheet) var(--sm-radius-sheet) 0 0; }
+.ph-home .ph-home-section.bg-white, .ph-home [data-node-id="2703:169165"] {
+  border-radius: var(--sm-radius-card);
+}
+/* The gallery supplies the status bar and navigation. Keep the cart and
+   safe area on a single frosted surface underneath the shared tabs. */
+.ph-home [data-name="Status Bar"], .ph-home .ph-tabbar { visibility: hidden; }
+.ph-home .ph-home-footer { background: rgb(255 255 255 / 84%); backdrop-filter: blur(12px); }
+.ph-home .ph-cart-dock { --cart-reveal: 1; animation: none; }
+/* The export stacks the prescription photo under the order photo in three slots. */
+.ph-home [data-node-id="2703:169165"] [data-product-photo] img:has(+ img) { display: none; }
