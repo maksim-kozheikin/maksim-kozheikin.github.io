@@ -1,0 +1,6 @@
+/* One unit is one point of the 375px design, before the export zoom. */
+:root {
+  --sm-radius-upper: calc(16 * var(--sm-unit, 1px));
+  --sm-radius-card: calc(24 * var(--sm-unit, 1px));
+  --sm-radius-sheet: calc(32 * var(--sm-unit, 1px));
+}

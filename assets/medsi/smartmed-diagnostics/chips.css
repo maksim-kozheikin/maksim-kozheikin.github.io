@@ -25,21 +25,15 @@
   line-height: calc(var(--chip-line-height) * var(--chip-unit));
   white-space: nowrap;
 }
-.smartmed-chip[data-chip="section"] {
-  --chip-height: 32;
-  --chip-padding-block: 8;
-  --chip-padding-inline: 12;
-  --chip-background: #f6f6f6;
-  --chip-weight: 400;
-}
-.smartmed-chip[data-chip="filter"] {
+.smartmed-chip:is([data-chip="section"], [data-chip="filter"]) {
   --chip-height: 32;
   --chip-padding-block: 6;
-  --chip-padding-inline: 16;
+  --chip-padding-inline: 12;
   --chip-font-size: 14;
   --chip-line-height: 20;
   --chip-background: #ebebeb;
   --chip-weight: 400;
+  block-size: calc(32 * var(--chip-unit));
 }
 .smartmed-chip:is([data-selected], [aria-pressed="true"]) {
   --chip-weight: 500;
@@ -76,3 +70,25 @@
   padding-block-end: calc(9 * var(--chip-unit) - var(--smartmed-time-label-inset, .5px));
 }
 .smartmed-chip[data-chip="time"] img { width: calc(16 * var(--chip-unit)); height: calc(16 * var(--chip-unit)); }
+
+/* Center the cap height of MTS Sans on the icon axis in both weights.
+   Keep the 14/20 type and the 32 pt control independent of the label. */
+.smartmed-chip:is([data-chip="filter"], [data-chip="section"]) .smartmed-chip-label {
+  display: block;
+  transform: translateY(var(--chip-label-extra-offset, 0px));
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .smartmed-chip:is([data-chip="filter"], [data-chip="section"]) .smartmed-chip-label {
+    /* Both MTS Sans files report 690/2048 em for caps, but draw them at
+       0.70 em. Center the actual capitals, with one baseline for both weights. */
+    text-box: trim-both cap alphabetic;
+    transform: translateY(calc(.35em - .5cap + var(--chip-label-extra-offset, 0px)));
+  }
+}
+
+.smartmed-doctor-filters {
+  --filter-icon-size: calc(16 * var(--smartmed-chip-unit, 1px));
+}
+.smartmed-doctor-filters .smartmed-chip img { width: var(--filter-icon-size); height: var(--filter-icon-size); }
+.smartmed-doctor-filters .doctor-filter-trigger { --chip-padding-inline: 16; }
+.smartmed-doctor-filters .doctor-filter-icon { padding-inline-start: calc(8 * var(--chip-unit)); }

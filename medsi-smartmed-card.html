@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartMed · Карточка врача</title>
+<link rel="stylesheet" href="assets/medsi/smartmed-diagnostics/select.css">
+<link rel="stylesheet" href="assets/medsi/smartmed-diagnostics/chips.css">
+
+<link rel="stylesheet" href="assets/medsi/smartmed-diagnostics/gallery-radii.css">
+<style>
+  body{display:block;background:#f4efec;padding:24px 0}
+  .comparison{
+    --unit:1px;
+    position:relative;width:886px;height:1041.5px;margin:auto;
+    zoom:min(1,calc(100vw / 886px));
+  }
+  :lang(en) .comparison{height:1005.5px}
+  /* The source screen is 375 px wide. Its 343 px cards retain 16 px gutters.
+     The illustration positions the screen without scaling its components. */
+  .comparison>section{
+    position:absolute;top:1px;width:375px;
+    transform-origin:top left;transform:none;
+  }
+  .doctor-picker{left:485px}
+  .doctor-picker .results{width:343px;margin-inline:16px;padding:0}
+  .doctor-picker .premium{margin-top:0}
+  body.capture{padding:0;background:transparent;overflow:hidden}
+  .capture .comparison{margin:0;zoom:1}
+</style>
+</head>
+<body>
+<main class="comparison" inert>
+  <section class="doctor-picker"><div class="results"></div></section>
+</main>
+<script src="assets/medsi/smartmed-diagnostics/entry-ru.js"></script>
+<script src="assets/medsi/smartmed-diagnostics/gallery-reference.js"></script>
+<script src="assets/medsi/smartmed-diagnostics/doctor-card.js"></script>
+<script src="assets/medsi/smartmed-diagnostics/gallery-card.js"></script>
+</body>
+</html>

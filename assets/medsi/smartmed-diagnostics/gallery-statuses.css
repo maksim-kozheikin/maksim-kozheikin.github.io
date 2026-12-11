@@ -1,0 +1,106 @@
+/* SmartMed source geometry is 375 px wide. Scale the complete screen only at the render boundary. */
+@import "gallery-radii.css";
+
+body{display:block;background:#f4efec;padding:32.5px 0}
+.comparison{
+  position:relative;width:1460.5px;height:2131px;margin:auto;
+  zoom:min(1,calc(100vw / 1460.5px));
+}
+body.capture{background:transparent;padding:0;overflow:hidden;justify-items:start}
+.capture .comparison{zoom:1;margin:0}
+.phone{position:absolute;transform:none;transform-origin:top left;box-shadow:0 0 0 0.542px var(--line)}
+.phone::after{display:none}
+.phone *{transition:none}
+.booking-content{overflow:hidden}
+.appointment-title h1{top:-1.354px;left:0}
+.navigation .back,.navigation button:last-child{transform:translateY(-1.083px)}
+
+/* Detail states retain the booking template's header, controls and cards. */
+.booking-phone{--top:#fff;--bottom:#cdeae9;--content-width:calc(100% - 2 * var(--gutter))}
+.booking-phone.completed{--top:var(--paper);--bottom:#dcdcdc}
+.booking-phone.cancelled{--top:var(--paper);--bottom:#edd1d0}
+[data-state="booked"] .booking-content{
+  background:linear-gradient(171deg,var(--top) 4%,var(--bottom) 97%) top / 100% var(--gradient-height) no-repeat;
+  padding:0;
+}
+.booking-status{margin-top:12px}
+.unpaid .booking-status{margin-top:16.5px}
+.unpaid .booking-details{margin-top:17px}
+.unpaid:lang(ru) .home-indicator{bottom:18px}
+.paid .booking-details{margin-top:12px}
+.completed .booking-details{margin-top:15px}
+.booking-status-row{font-size:16px;line-height:22px}
+.booking-status-row+.booking-status-row::before,.exam-field::before{height:0.542px;background:#ebebeb}
+.booking-status .booking-primary{border-radius:8px}
+.booking-status-row>img{align-self:flex-start}
+.booking-status-row+.booking-status-row p{top:0}
+.completed .payment-paid path{stroke:var(--subtle)}
+.cancelled .booking-status{display:flex;align-items:center;flex-direction:column;padding:24px 0}
+.cross{display:grid;place-items:center;border-radius:50%;background:var(--paper);width:64px;height:64px}
+.cross img{width:48px;height:48px;filter:brightness(0) saturate(100%) invert(45%) sepia(97%) saturate(4052%) hue-rotate(348deg) brightness(106%)}
+.cancelled .booking-status h2{font-size:16px;line-height:24px;margin-top:16px}
+.cancelled .booking-status p{color:var(--muted);margin:8px 0 16px}
+.cancelled .booking-status button,.cancel-appointment{height:44px;padding-inline:var(--gutter);border-radius:8px;background:var(--surface);font-size:15px;font-weight:500}
+.cancel-appointment{color:#e30611}
+.booking-phone .arrow{width:16px;height:16px}
+.rate,.links button,.assigned h2,.assigned>div{display:flex;align-items:center;justify-content:space-between}
+.rate{height:52px;margin:12px auto 0;width:var(--content-width);padding-inline:var(--gutter) 8.123px;background:white;font-size:14px;font-weight:500}
+.rate span{display:flex;margin-left:auto;margin-right:10.83px;gap:2.031px}
+.rate span img{width:16px;height:16px}
+.links{display:grid;grid-template-columns:159fr 172fr;gap:12px}
+.links button,.assigned{background:white;padding:var(--gutter);margin-bottom:12px}
+.links button{height:57px}
+.links button,.assigned h2{font-size:17px;line-height:24px;font-weight:500}
+/* The SVG viewport must stay square after the storyboard is rasterized.
+   As in chips.css, center the visible MTS Sans capitals on the icon axis. */
+.exam-note img,.clinic-address img,.links .arrow{flex:none;width:16.245px;height:16.245px;object-fit:contain}
+.exam-note span,.links span{transform:translateY(.1em)}
+@supports (text-box:trim-both cap alphabetic){
+  /* The 12pt regular cut rounds its baseline half a pixel above the 16pt glyph. */
+  .exam-note span{--cap-offset:0.745px}
+  .exam-note span,.links span{
+    text-box:trim-both cap alphabetic;
+    transform:translateY(calc(.35em - .5cap + var(--cap-offset,0px)));
+  }
+}
+.assigned>div{margin-top:10px}
+.assigned>div img{width:39.26px;height:39.26px;object-fit:contain}
+.assigned .smartmed-chip{--chip-background:var(--paper);--smartmed-chip-unit:1px}
+[data-state="booked"] .exam-heading{padding:var(--gutter)}
+.exam-heading img{filter:brightness(.84)}
+.exam-field::before{right:var(--gutter)}
+[data-state="booked"] .exam-field{min-height:80.5px;padding-block:16.5px var(--gutter)}
+.exam-field dt,.exam-note,.physician small,.prepare small{color:var(--muted)}
+.exam-field:not(.cost,.physician) dt{position:relative;top:1.625px}
+.exam-note img{filter:brightness(.69)}
+[data-state="booked"] .physician{display:flex;align-items:center;min-height:74.188px}
+.physician .portrait{margin:0 12px 0 0}
+.physician>img{margin-inline:auto -4.061px;flex:none;width:24px}
+.exam-field.physician dd{position:static}
+.physician dd{font-size:16px;line-height:22px}
+.physician small{display:block;font-size:13px;line-height:18px}
+[data-state="booked"] .exam-field.date{min-height:112.635px}
+.exam-note{margin-top:16px;gap:4px;font-size:12px;line-height:16px}
+[data-state="booked"] .exam-field.cost{display:flex;align-items:center;justify-content:space-between;min-height:75.271px}
+/* Center the visible MTS Sans label and numerals, which use different line heights. */
+.cost dt{font:500 16px/24px MTS Sans,sans-serif;margin:0;color:var(--ink);transform:translateY(1.895px)}
+.cost dd{font-size:20px;line-height:28px;font-weight:500;transform:translateY(0.542px)}
+[data-state="booked"] .exam-field.service{min-height:264.801px}
+.service .prepare{margin-top:9px;height:65px;padding-block:12px}
+.prepare img{margin-right:-6.769px}
+[data-state="booked"] .prepare span{top:0}
+.service .prepare small{margin-top:0}
+.clinic-card{display:flex;flex-direction:column-reverse;gap:12px;padding:var(--gutter);min-height:231.5px}
+.clinic-address{padding:0}
+.clinic-address strong{font-size:16px;line-height:24px}
+/* Share the baseline so the pin and the type snap together at export scale.
+   The centre of the 12px pin's path sits 5.8px above its bottom edge. */
+.clinic-address p{display:flex;gap:4px;align-items:baseline;height:1lh;margin-top:8px}
+.clinic-address img{transform:translateY(calc(7.852px - .35em))}
+.clinic-map{height:112px;border-radius:2.708px}
+.clinic-map .marker{transform:translate(-50%,-40%)}
+:is(.completed,.cancelled) .clinic-card{padding-top:24px;gap:14px;min-height:245.036px}
+:is(.completed,.cancelled) .clinic-address strong{font-size:17px}
+:is(.completed,.cancelled) .clinic-address p{font-size:14px}
+:is(.completed,.cancelled) .clinic-map .marker{left:52.5%}
+:is(.completed,.cancelled) .clinic-address p{margin-top:12px}

@@ -1,0 +1,82 @@
+/* Shared doctor card, authored at 375 px. Change data in doctor-card.js. */
+.premium {
+  margin-top: var(--local-time-gap);
+  margin-bottom: 8px;
+  border-radius: var(--card-radius);
+  /* Continue the artwork past the rounded top of the white doctor card. */
+  background: url("rectangle4410.png") center -1px / 345px calc(26px + var(--card-radius) + 2px) no-repeat;
+}
+.premium-label {
+  height: 26px;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+  color: #806a6e;
+  text-align: center;
+  padding: 5.957px 0 0 1.354px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.premium .doctor-card { box-shadow: 0 0 0 1px #ded8d9b8; }
+.doctor-card {
+  background: var(--white);
+  border-radius: var(--card-radius);
+}
+.doctor {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+.portrait {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--paper);
+  isolation: isolate;
+}
+.portrait img { width: 100%; height: var(--portrait-image-height, 100%); object-fit: cover; object-position: var(--portrait-image-position, center); mix-blend-mode: darken; }
+.portrait-premium::after {
+  position: absolute;
+  inset: -9px -8px -4px 16px;
+  background: url("ellipse92.svg") center / 100% 100% no-repeat;
+  mix-blend-mode: darken;
+  content: "";
+}
+.doctor h2 { font-size: 16px; line-height: 22px; white-space: nowrap; }
+.results > .doctor-card .doctor p { color: var(--subtle); }
+.results > .doctor-card .doctor h2 { transform: translate(0.203px, 0.406px); }
+.doctor p { color: #868686; transform: translateY(2.031px); }
+.doctor .forward { flex: none; align-self: center; width: 16px; height: 16px; margin: 0 0 0 auto; transform: rotate(-90deg); }
+.appointment { position: relative; padding: 12px 12px 11.5px; }
+.doctor-card .appointment::before {
+  content: ""; position: absolute; top: 0; left: 12px; right: 0;
+  height: .5px; background: var(--card-divider);
+}
+.price { transform: translate(0.812px, 1.354px); white-space: nowrap; line-height: 24px; }
+.price strong { font-size: 17px; line-height: 22px; }
+.place, .online p { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.place { margin: 12px 0 4px; }
+.place img { flex: none; align-self: flex-start; margin-top: 3px; }
+.place img, .online p img { width: 12px; height: 12px; }
+.online p img { transform: translateY(-2.301px); }
+.slots {
+  --smartmed-chip-unit: 1px;
+  --smartmed-time-width: min(50px, calc((100% - 5 * 4px) / 6));
+  display: flex;
+  gap: 4px;
+}
+.online { margin-top: 16px; }
+.online .slots { --smartmed-time-label-inset: 0px; margin-top: 8px; }
+
+.listed-doctor + .listed-doctor { margin-top: 8px; }
+.listed-doctor .appointment { padding-block: 12.5px 12px; }
+.listed-doctor .slots + .place { margin-top: 16px; }
+.listed-doctor .place { white-space: normal; margin-bottom: 8px; }
+.listed-doctor .place img { flex: none; }
+
+.doctor-picker .price { display: flex; align-items: center; justify-content: space-between; transform: none; }
+.doctor-picker .price span { font-size: 12px; color: #806a6e; }
+.doctor-picker .price strong { font-weight: 500; }
