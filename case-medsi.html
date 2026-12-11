@@ -121,7 +121,7 @@ a.row[aria-current="page"] .row-arr{color:var(--accent)}
 
 .figs.figs-comparison{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:48px;background:#F4EFEC;border-radius:40px}
 
-.monitor-compare{margin:16px 0 0;padding:clamp(16px,4vw,48px);border:0;border-radius:clamp(24px,4vw,40px);min-inline-size:0;background:#F4EFEC}
+.monitor-compare{margin:16px 0 0;padding:clamp(16px,4vw,48px);padding-bottom:24px;border:0;border-radius:clamp(24px,4vw,40px);min-inline-size:0;background:#F4EFEC}
 .monitor-controls{display:flex;justify-content:center;margin-top:20px}
 .monitor-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .monitor-stage{display:grid;place-items:center;aspect-ratio:1493/1054}
@@ -685,7 +685,7 @@ const CURRENT = "medsi";
                 "alt": "Главный экран SmartMed до и после обновления",
                 "width": 3432, "height": 4208,
                 "cap": "",
-                "w": 80
+                "w": 100
               }
             ]
           }
@@ -742,7 +742,7 @@ const CURRENT = "medsi";
                 "height": 6912,
                 "alt": "Экран записи в SmartMed до и после обновления",
                 "cap": "",
-                "w": 80
+                "w": 100
               }
             ]
           }
@@ -845,7 +845,7 @@ const CURRENT = "medsi";
                 "height": 3576,
                 "alt": "Выбор врача и времени приёма до и после обновления календаря",
                 "cap": "",
-                "w": 80
+                "w": 100
               }
             ]
           }
@@ -902,7 +902,7 @@ const CURRENT = "medsi";
                 "height": 4166,
                 "alt": "Карточки врачей с выбором клиники и времени приёма до и после обновления",
                 "cap": "",
-                "w": 80
+                "w": 100
               }
             ]
           }
@@ -1242,16 +1242,6 @@ const CURRENT = "medsi";
         ]
       },
       {
-        "a": "workspace-monitors",
-        "title": "Адаптивный интерфейс",
-        "lead": "Врачи работают за мониторами шириной 1920 px. За основу макетов я взял 1440 px и проработал несколько размеров экрана, чтобы интерфейс корректно работал и на больших мониторах, и на ноутбуках. Для операторов колл-центра поддержка ноутбуков особенно важна. Также учёл будущую адаптацию для больших iPad. Дальше показываю макеты на 1440 px.",
-        "subs": [
-          {
-            "monitor": {"old": "Было", "new": "Стало", "alt": "Рабочее место врача. На мониторе открыто расписание."}
-          }
-        ]
-      },
-      {
         "a": "schedule",
         "video": "schedule",
         "title": "Расписание",
@@ -1478,6 +1468,16 @@ const CURRENT = "medsi";
                 "w": 100
               }
             ]
+          }
+        ]
+      },
+      {
+        "a": "workspace-monitors",
+        "title": "Адаптивный интерфейс",
+        "lead": "Врачи работают за мониторами шириной 1920 px. За основу макетов я взял 1440 px и проработал несколько размеров экрана, чтобы интерфейс корректно работал и на больших мониторах, и на ноутбуках. Для операторов колл-центра поддержка ноутбуков особенно важна. Также учёл будущую адаптацию для больших iPad. Дальше показываю макеты на 1440 px.",
+        "subs": [
+          {
+            "monitor": {"old": "Было", "new": "Стало", "alt": "Рабочее место врача. На мониторе открыто расписание."}
           }
         ]
       },
@@ -1773,7 +1773,7 @@ const CURRENT = "medsi";
                 "alt": "SmartMed home screen before and after the redesign",
                 "width": 3432, "height": 4208,
                 "cap": "",
-                "w": 80
+                "w": 100
               }
             ]
           }
@@ -1830,7 +1830,7 @@ const CURRENT = "medsi";
                 "height": 6912,
                 "alt": "SmartMed booking screen before and after the redesign",
                 "cap": "",
-                "w": 80
+                "w": 100
               }
             ]
           }
@@ -1932,7 +1932,7 @@ const CURRENT = "medsi";
                 "height": 3576,
                 "alt": "Choosing a doctor and appointment time before and after the calendar update",
                 "cap": "",
-                "w": 80
+                "w": 100
               }
             ]
           }
@@ -1989,7 +1989,7 @@ const CURRENT = "medsi";
                 "height": 4022,
                 "alt": "Doctor cards with clinic and appointment times before and after the update",
                 "cap": "",
-                "w": 80
+                "w": 100
               }
             ]
           }
@@ -2326,16 +2326,6 @@ const CURRENT = "medsi";
         ]
       },
       {
-        "a": "workspace-monitors",
-        "title": "Responsive interface",
-        "lead": "Doctors work on monitors that are 1920 px wide. I used 1440 px as the design baseline and designed for several screen sizes so the workspace works on both desktop monitors and laptops. Laptop support is especially important for call-center operators. I also considered future support for larger iPads. The screens that follow use the 1440 px layout.",
-        "subs": [
-          {
-            "monitor": {"old": "Before", "new": "After", "alt": "Doctor’s workstation with the schedule open on the monitor."}
-          }
-        ]
-      },
-      {
         "a": "schedule",
         "video": "schedule",
         "title": "Schedule",
@@ -2562,6 +2552,16 @@ const CURRENT = "medsi";
                 "w": 100
               }
             ]
+          }
+        ]
+      },
+      {
+        "a": "workspace-monitors",
+        "title": "Responsive interface",
+        "lead": "Doctors work on monitors that are 1920 px wide. I used 1440 px as the design baseline and designed for several screen sizes so the workspace works on both desktop monitors and laptops. Laptop support is especially important for call-center operators. I also considered future support for larger iPads. The screens that follow use the 1440 px layout.",
+        "subs": [
+          {
+            "monitor": {"old": "Before", "new": "After", "alt": "Doctor’s workstation with the schedule open on the monitor."}
           }
         ]
       },
