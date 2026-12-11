@@ -1,3 +1,6 @@
+@import "doctor-card.css";
+
+/* SmartMed source geometry is 375 px wide. Scale the complete screen only at the render boundary. */
 @font-face {
   font-family: MTS Sans;
   src: url("../fonts/MTSSans-Regular.ttf") format("truetype");
@@ -21,11 +24,12 @@
   --muted: #808080;
   --subtle: #a8a8a8;
   --line: #e0e0e0;
+  --card-divider: #f4f4f4;
   --surface: #ebebeb;
   --teal: #00b2ac;
-  --gutter: 11.819px;
-  --card-radius: 11.819px;
-  --phone-radius: 17.728px;
+  --gutter: 16px;
+  --card-radius: 16px;
+  --phone-radius: 24px;
 }
 * { box-sizing: border-box; }
 body {
@@ -37,8 +41,8 @@ body {
   color: var(--ink);
   font-family: MTS Sans, sans-serif;
   -webkit-font-smoothing: antialiased;
-  font-size: 9.603px;
-  line-height: 13.296px;
+  font-size: 13px;
+  line-height: 18px;
 }
 h1, h2, p { margin: 0; }
 h1, h2, strong { font-weight: 500; }
@@ -52,11 +56,11 @@ button {
   background: transparent;
   cursor: pointer;
 }
-:focus-visible { outline: 1px solid var(--teal); outline-offset: 1px; }
+:focus-visible { outline: 1.354px solid var(--teal); outline-offset: 1.354px; }
 .phone {
   position: relative;
-  width: 276.904px;
-  height: 599.59px;
+  width: 375px;
+  height: 812px;
   overflow: hidden;
   border-radius: var(--phone-radius);
   background: var(--paper);
@@ -66,234 +70,184 @@ button {
   z-index: 2;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset .369px .369px 0 0 var(--line), inset -.739px -.739px 0 0 var(--line);
+  box-shadow: inset 0.5px 0.5px 0 0 var(--line), inset -1px -1px 0 0 var(--line);
   pointer-events: none;
   content: "";
 }
-.navigation { position: relative; height: 65.003px; }
+.navigation { position: relative; height: 88px; }
 .status span {
   position: absolute;
-  top: 10.35px;
-  left: 22.95px;
-  font: 600 11.08px/13.296px -apple-system, sans-serif;
-  letter-spacing: -.1219px;
+  top: 14px;
+  left: 31.069px;
+  font: 600 15px/18px -apple-system, sans-serif;
+  letter-spacing: -0.165px;
 }
 .status img, .back, .filters { position: absolute; }
-.signal { top: 12.92px; left: 216.1px; width: 12.631px; height: 7.904px; }
-.wifi { top: 12.76px; left: 232.55px; width: 11.375px; height: 8.168px; }
-.battery { top: 11.73px; left: 246.7px; width: 18.56px; height: 8.93px; }
-.back, .filters { top: 39.89px; width: 17.728px; height: 17.728px; }
+.signal { top: 17.5px; left: 292.554px; width: 17.1px; height: 10.7px; }
+.wifi { top: 17.274px; left: 314.824px; width: 15.399px; height: 11.058px; }
+.battery { top: 15.88px; left: 334px; width: 25.126px; height: 12.089px; }
+.back, .filters { top: 54px; width: 24px; height: 24px; }
 .back { left: var(--gutter); }
-.filters { left: 247.45px; }
+.filters { left: 335px; }
 .back img, .filters img { width: 100%; }
 .navigation-title {
   position: absolute;
-  top: 36.68px;
+  top: 49.657px;
   left: 0;
   width: 100%;
   display: grid;
   justify-items: center;
   pointer-events: none;
 }
-.navigation-title strong { font-size: 10.341px; line-height: 14.773px; transform: translateX(-1.47px); }
-.navigation-title span { color: var(--muted); font-size: 8.864px; line-height: 11.819px; transform: translate(-.8px, -1.15px); }
+.navigation-title strong { font-size: 14px; line-height: 20px; transform: translateX(-2px); }
+.navigation-title span { color: var(--muted); font-size: 12px; line-height: 16px; transform: translate(-1.083px, -1.557px); }
 .controls {
   position: relative;
-  height: 108.45px;
-  padding-inline: 11.92px;
+  height: 146.819px;
+  padding-inline: 16.137px;
   padding-block: var(--gutter);
 }
-h1 { position: relative; top: 2px; font-size: 14.773px; line-height: 17.728px; }
+h1 { position: relative; top: 2.708px; font-size: 20px; line-height: 24px; }
 .search {
   position: relative;
   display: flex;
-  height: 26.592px;
-  width: 253px;
-  margin-top: 7.68px;
-  border-radius: 7.387px;
+  height: 36px;
+  width: 342.5px;
+  margin-top: 10.397px;
+  border-radius: 10px;
   background: var(--surface);
 }
-.search img { position: absolute; top: 7.87px; left: 7.387px; width: 10.341px; }
+.search img { position: absolute; top: 10.654px; left: 10px; width: 14px; }
 .search input {
   width: 100%;
   min-width: 0;
-  padding: 0 8px 1px 23.637px;
+  padding: 0 10.83px 1.354px 32px;
   border: 0;
   border-radius: inherit;
   background: transparent;
-  font-size: 12.557px;
-  line-height: 16.251px;
+  font-size: 17px;
+  line-height: 22px;
 }
 .search input::placeholder { color: var(--subtle); opacity: 1; }
-.chips { --smartmed-chip-unit: .7386667px; display: flex; gap: 2.955px; margin-top: 11.77px; }
-.controls::after, .bookings::before, .calendar::after, .doctor-card .appointment::before {
+.chips { --smartmed-chip-unit: 1px; display: flex; gap: 4px; margin-top: 15.934px; }
+.controls::after, .bookings::before, .calendar::after {
   position: absolute;
   right: 0;
   left: var(--gutter);
-  height: 1px;
+  height: 1.354px;
   background: color-mix(in srgb, var(--line) 38%, transparent);
   content: "";
 }
-.controls::after, .calendar::after { bottom: -.55px; }
-.calendar { position: relative; height: 136.08px; }
+.controls::after, .calendar::after { bottom: -0.745px; }
+.calendar {
+  --day-size: 48px;
+  --day-gap: 2px;
+  --day-step: calc(var(--day-size) + var(--day-gap));
+  position: relative;
+  height: 184.224px;
+}
 .calendar-header {
   display: flex;
-  height: 34.29px;
+  height: 46.421px;
   padding: 0 var(--gutter);
   align-items: center;
   justify-content: space-between;
 }
-.calendar-header h2 { transform: translateY(1px); font-size: 11.819px; line-height: 17.728px; }
-.calendar-header button { display: flex; gap: 2.955px; color: #8c8c8c; transform: translate(-.55px, 2.15px); }
-.calendar-header img { transform: translateY(-2px); width: 11.819px; height: 11.819px; }
+.calendar-header h2 { transform: translateY(1.354px); font-size: 16px; line-height: 24px; }
+.calendar-header button { display: flex; gap: 4px; color: #8c8c8c; transform: translate(-0.745px, 2.911px); }
+.calendar-header img { transform: translateY(-2.708px); width: 16px; height: 16px; }
 .weekdays {
   display: grid;
-  grid-template-columns: repeat(7, 36.933px);
-  margin-left: 9.2px;
-  height: 15.28px;
+  grid-template-columns: repeat(7, 50px);
+  margin-left: 12.455px;
+  height: 20.686px;
   text-align: center;
   color: var(--subtle);
   font-weight: 500;
-  font-size: 8.864px;
-  line-height: 11.819px;
+  font-size: 12px;
+  line-height: 16px;
   align-items: center;
-  padding-top: 3px;
+  padding-top: 4.061px;
 }
-.weekdays span:nth-child(n + 4) { transform: translateX(.65px); }
+.weekdays span:nth-child(n + 4) { transform: translateX(0.88px); }
 .days {
   display: flex;
-  gap: 1.49px;
+  gap: var(--day-gap);
   width: max-content;
-  margin-left: -26.86px;
+  margin-left: -36.363px;
 }
 .day {
   position: relative;
-  width: 35.456px;
-  height: 35.456px;
-  padding-top: 2px;
+  width: var(--day-size);
+  height: var(--day-size);
+  padding-top: 2.708px;
   border-radius: 50%;
   background: var(--surface);
-  font-size: 12.557px;
-  line-height: 16.251px;
+  font-size: 17px;
+  line-height: 22px;
 }
-.day.past, .day.edge:first-child { border: .739px solid var(--surface); background: transparent; color: #ccc; }
+.day.past, .day.edge:first-child { border: 1px solid var(--surface); background: transparent; color: #ccc; }
 .day.today, .day.selected { font-weight: 700; }
 .day.selected { background: var(--teal); color: var(--white); }
-.date-dots { position: absolute; top: 25.044px; left: 50%; transform: translateX(-50%); width: 8.06px; }
-.date-dots.wide { width: 14.5px; }
+
+:is(.entry-service[href], .specialty-list a, .day, .booking-primary, button.smartmed-chip[data-chip="time"], .back) {
+  box-shadow: inset 0 0 0 135.379px rgb(20 20 20 / calc(.045 * var(--press-progress, 0)));
+}
+:is(.entry-service[href], .specialty-list a, .day, .booking-primary, button.smartmed-chip[data-chip="time"], .back):active {
+  --press-progress: 1;
+}
+.back { border-radius: 5.415px; }
+.date-dots { position: absolute; top: 33.904px; left: 50%; transform: translateX(-50%); width: 10.912px; }
+.date-dots.wide { width: 19.63px; }
 .bookings {
   position: relative;
-  margin-top: 8.42px;
-  padding: 7.35px var(--gutter) 0 11.92px;
-  font-size: 8.864px;
-  line-height: 14.773px;
+  margin-top: 11.399px;
+  padding: 9.95px var(--gutter) 0 16.137px;
+  font-size: 12px;
+  line-height: 20px;
 }
-.bookings p + p { margin-top: .227px; }
-.bookings::before, .doctor-card .appointment::before { top: 0; }
+.bookings p + p { margin-top: 0.307px; }
+.bookings::before { top: 0; }
 .calendar::after { bottom: 0; left: 0; }
-.results { padding: 12.12px 0 0 11.92px; width: 265.283px; }
+.results {
+  --local-time-gap: 8px;
+  padding: var(--local-time-gap) 0 0 var(--gutter);
+  width: calc(100% - var(--gutter));
+}
 .local-time {
   display: flex;
   align-items: center;
-  gap: 5.909px;
-  height: 23.819px;
-  padding: 5.909px;
-  border-radius: 8.864px;
+  gap: 6px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 12px;
   background: var(--surface);
-  font-size: 8.864px;
+  font-size: 12px;
   font-weight: 500;
-  line-height: 11.819px;
+  line-height: 16px;
 }
-.local-time span { flex: 1; transform: translateY(.7px); }
-.local-time button { width: 11.819px; height: 11.819px; }
-.local-time button img { width: 12px; height: 12px; }
-.local-time img { width: 11.819px; height: 11.819px; }
-.premium {
-  margin-top: 5.909px;
-  margin-bottom: 5.909px;
-  border-radius: var(--card-radius);
-  background: url("rectangle4410.png") center -.74px / 254.84px 31.024px no-repeat;
+.local-time + .premium[hidden] + .listed-doctor { margin-top: var(--local-time-gap); }
+.local-time span { flex: 1; transform: translateY(0.948px); }
+.local-time > svg, .local-time button {
+  display: grid; place-items: center; flex: none;
+  width: 16px; height: 16px;
 }
-.premium-label {
-  height: 19.205px;
-  border-radius: var(--card-radius) var(--card-radius) 0 0;
-  color: #806a6e;
-  text-align: center;
-  padding: 4.4px 0 0 1px;
-  font-size: 8.864px;
-  line-height: 11.819px;
-}
-.premium .doctor-card { box-shadow: 0 0 0 .739px #ded8d9b8; }
-.doctor-card {
-  background: var(--white);
-  border-radius: var(--card-radius);
-}
-.doctor {
-  display: flex;
-  height: 48.728px;
-  align-items: flex-start;
-  gap: 8.864px;
-  padding: 8.864px;
-}
-.portrait {
-  position: relative;
-  flex: none;
-  width: 29.547px;
-  height: 29.547px;
-  overflow: hidden;
-  border-radius: 5.909px;
-  background: var(--paper);
-}
-.portrait img { width: 100%; height: 100%; object-fit: cover; }
-.portrait-premium::after {
-  position: absolute;
-  inset: -6.645px -5.91px -2.95px 11.82px;
-  background: url("ellipse92.svg") center / 100% 100% no-repeat;
-  mix-blend-mode: darken;
-  content: "";
-}
-.doctor h2 { font-size: 11.819px; line-height: 16.251px; white-space: nowrap; }
-.results > .doctor-card .doctor p { color: var(--subtle); }
-.results > .doctor-card .doctor h2 { transform: translate(.15px, .3px); }
-.doctor p { color: #868686; transform: translateY(1.5px); }
-.doctor .forward { width: 11.819px; height: 11.819px; margin: 9.6px 0 0 auto; transform: rotate(-90deg); }
-.appointment { position: relative; padding: 8.864px 8.864px 8.48px; }
-.doctor-card .appointment::before { left: 8.864px; background: #f4f4f4; }
-.price { transform: translate(.6px, 1px); white-space: nowrap; line-height: 17.728px; }
-.price strong { font-size: 12.557px; line-height: 16.251px; }
-.place, .online p { display: flex; align-items: center; gap: 2.955px; white-space: nowrap; }
-.place { margin: 8.864px 0 2.432px; }
-.place img { transform: translateY(-1.4px); }
-.place img, .online p img { width: 8.864px; height: 8.864px; }
-.slots {
-  --smartmed-chip-unit: .7386667px;
-  --smartmed-time-width: min(36.933px, calc((100% - 5 * 2.955px) / 6));
-  display: flex;
-  gap: 2.955px;
-}
-.online { margin-top: 12.6px; }
-.online .slots { --smartmed-time-label-inset: 0px; margin-top: 5.909px; }
+.local-time button svg { display: block; width: 100%; height: 100%; }
+.local-time button { border-radius:50%; background:rgb(20 20 20 / 5%); }
+.local-time-info { transform: none; }
 
 .doctor-list-scroll { overflow-y: auto; scrollbar-width: none; }
-.doctor-list-scroll .results { padding-bottom: 11.819px; }
-.listed-doctor + .listed-doctor { margin-top: 5.909px; }
-.listed-doctor .doctor { height: auto; min-height: 48.728px; }
-.listed-doctor .appointment { padding-top: 8.864px; }
-.listed-doctor .slots + .place { margin-top: 11.819px; }
-.listed-doctor .place { white-space: normal; }
-.listed-doctor .place img { flex: none; }
-.listed-doctor .portrait-kolyvanova img { height: 113.51%; object-position: top; }
+.doctor-list-scroll .results { padding-bottom: 16px; }
 
 /* The outer device clips its screen, including both pages during navigation. */
 .motion-screen body { background: var(--paper); }
-.motion-screen .phone { border-radius: 0; width: 277px; height: 600px; }
+.motion-screen .phone { border-radius: 0; width: 375px; height: 812px; }
 .motion-screen .phone::after { display: none; }
 
 
 .motion-screen :is(.status, .entry-home, .home-indicator) { visibility: hidden; }
 
-.motion-screen .doctor-list-scroll,
-.motion-screen [data-state="confirm"] .booking-content { clip-path: inset(32px 0 0); }
+
 
 /* Shared glass for controls that float above scrollable content. */
 .floating-glass { isolation: isolate; }
@@ -303,8 +257,8 @@ h1 { position: relative; top: 2px; font-size: 14.773px; line-height: 17.728px; }
   z-index: -1;
   inset: 0;
   background: rgb(246 246 246 / 82%);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 -1px 8px rgb(0 0 0 / 6%);
+  backdrop-filter: blur(21.661px);
+  box-shadow: 0 -1.354px 10.83px rgb(0 0 0 / 6%);
   opacity: var(--glass-opacity, 1);
   transition: opacity 240ms cubic-bezier(.23, 1, .32, 1);
   pointer-events: none;
@@ -314,3 +268,91 @@ h1 { position: relative; top: 2px; font-size: 14.773px; line-height: 17.728px; }
 @media (prefers-reduced-motion: reduce) {
   .floating-glass::before { transition: none; }
 }
+
+/* Step 2 uses the compact navigation and filters from the current SmartMed layout. */
+.doctor-picker .navigation { height: 92.058px; }
+.doctor-picker .navigation-title { top: 46.029px; gap: 2.031px; }
+.doctor-picker .navigation-title :is(strong, span) { transform: none; }
+.doctor-picker .back, .doctor-picker .filters { top: 54.152px; }
+.doctor-picker .filters { left: auto; right: var(--gutter); }
+.doctor-picker .controls { height: auto; padding: 16px 0 12.184px; }
+.doctor-picker .controls .search { margin: 0 auto 10.83px; }
+.doctor-picker .search[hidden] { display: none; }
+.doctor-picker .chips {
+  margin-top: 0; padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none;
+}
+/* The filter glyph uses its optical inset in the native 16 px icon box. */
+.doctor-picker .doctor-filter-trigger img { transform: translateY(-0.677px); }
+.chip-tuning[hidden] { display: none; }
+.chip-tuning {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10.83px 16.245px;
+  width: 375px;
+  padding: 16.245px;
+  border-radius: 16.245px;
+  background: var(--white);
+  font-size: 18.953px;
+  line-height: 27.076px;
+}
+.chip-tuning input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--teal); }
+.chip-tuning output { font-variant-numeric: tabular-nums; }
+.chip-tuning button { grid-column: 1 / -1; padding: 8.123px 10.83px; background: var(--surface); border-radius: 10.83px; }
+.chip-tuning [role="status"] { grid-column: 1 / -1; }
+.chip-tuning [role="status"]:empty { display: none; }
+body:has(.chip-tuning:not([hidden])) {
+  grid-template-columns: repeat(2, 375px);
+  justify-content: center;
+  align-content: center;
+  align-items: start;
+  gap: 21.661px;
+  padding: 16.245px;
+}
+@media (max-width: 593px) {
+  body:has(.chip-tuning:not([hidden])) { grid-template-columns: 375px; }
+}
+.doctor-picker .calendar { --days-start: -139.197px; height: auto; padding-bottom: 9.5px; }
+.doctor-picker .calendar-header { height: 44.675px; }
+.doctor-picker .weekdays {
+  grid-template-columns: repeat(7, var(--day-size));
+  column-gap: var(--day-gap);
+  margin-left: calc(var(--days-start) + 3 * var(--day-step));
+}
+.doctor-picker .weekdays span { transform: none; }
+/* Compensate for the visible letter shapes in the weekday abbreviations. */
+.doctor-picker .weekdays span:is(:nth-child(4), :nth-child(5), :nth-child(7)) { transform: translateX(0.338px); }
+.doctor-picker .days { margin-left: var(--days-start); }
+
+
+
+
+/* Apply the matte surface only once content has moved under the status bar. */
+.entry .status, .booking-phone .status { transition: background-color 160ms ease-out; }
+.entry[data-scrolled] .status, .booking-phone[data-scrolled] .status {
+  background: rgb(246 246 246 / 60%);
+  backdrop-filter: blur(40.614px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry .status, .booking-phone .status { transition: none; }
+}
+
+.doctor-picker .chips { padding-inline-end: 43.321px; }
+
+.day:not(.selected) .selected-dots, .day.selected .unselected-dots { display: none; }
+.bookings-reveal {
+  --bookings-progress: 0fr;
+  display: grid;
+  grid-template-rows: var(--bookings-progress);
+  transition: grid-template-rows 320ms ease-in-out;
+}
+.bookings-reveal[aria-hidden="false"] { --bookings-progress: 1fr; }
+.bookings-clip { min-height: 0; overflow: hidden; }
+.motion-screen .bookings-reveal { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .bookings-reveal { transition: none; }
+}
+
+/* A small iframe is a render viewport. Components retain their 375 px values. */
+@media (max-width:374px) { body > .phone { zoom:calc(100vw / 375px); } }
+.local-time > svg,.local-time button { width:16px; height:16px; }

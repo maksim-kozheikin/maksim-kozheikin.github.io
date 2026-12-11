@@ -1,0 +1,17 @@
+@import "radii.css";
+
+/* Shared radii are authored in the native 375 px design space. */
+:root { --sm-unit: 1px; }
+
+.booking-status, .rate, .booking-phone .referral, .doctor-picker .local-time {
+  border-radius: var(--sm-radius-upper);
+}
+
+[data-state="booked"] .booking-details {
+  border-radius: var(--sm-radius-sheet) var(--sm-radius-sheet) 0 0;
+}
+
+.doctor-picker { --card-radius: var(--sm-radius-card); }
+.links button, .assigned, .room, .exam-card, .clinic-card {
+  border-radius: var(--sm-radius-card);
+}

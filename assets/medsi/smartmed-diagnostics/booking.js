@@ -7,6 +7,7 @@ const action = document.querySelector('.booking-action');
 
 content.addEventListener('scroll', () => {
   if (document.documentElement.classList.contains('motion-screen')) return;
+  phone.toggleAttribute('data-scrolled', content.scrollTop > 1);
   const atEnd = content.scrollHeight - content.clientHeight - content.scrollTop <= 2;
   action.toggleAttribute('data-scroll-end', atEnd);
 });
@@ -66,7 +67,10 @@ pay.addEventListener('click', openPayment);
 if (preview === 'booked' && params.get('view') === 'payment') openPayment();
 if (preview === 'booked' && params.get('view') === 'paid') setPaid(true);
 payment.addEventListener('close', () => {
-  if (payment.returnValue === 'paid') setPaid(true);
+  if (payment.returnValue === 'paid') {
+    setPaid(true);
+    if (clinicFlow) sessionStorage.setItem('smartmed-gastroscopy-paid', 'true');
+  }
 });
 
 window.bookingPreview = { setPaid, payment };

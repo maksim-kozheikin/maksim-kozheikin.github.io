@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartMed · Выбор врача</title>
+<link rel="stylesheet" href="assets/medsi/smartmed-diagnostics/select.css">
+<style>
+  body{background:#f4efec;padding:24px 0;overflow:auto}
+  /* The canonical 375 px screen is scaled uniformly through the gallery frame. */
+  .comparison{position:relative;width:855.75px;height:894px;margin:auto;zoom:min(1,calc(100vw / 855.75px))}
+  /* Chrome snaps iframe origins to whole CSS pixels. Keep the fractional gutter in the transform. */
+  .comparison .picker{position:absolute;top:0;width:277px;height:calc(894px * 277 / 413);transform-origin:top left;left:442px;display:block;border:0;transform:translateX(.75px) scale(calc(413 / 277))}
+  body.capture{padding:0;overflow:hidden;background:transparent}
+  .capture .comparison{position:absolute;inset:0 auto auto 0;margin:0;zoom:1}
+</style>
+</head>
+<body>
+<main class="comparison" inert></main>
+<script src="assets/medsi/smartmed-diagnostics/gallery-reference.js"></script>
+<script src="assets/medsi/smartmed-diagnostics/gallery-choose.js?v=picker-2"></script>
+</body>
+</html>

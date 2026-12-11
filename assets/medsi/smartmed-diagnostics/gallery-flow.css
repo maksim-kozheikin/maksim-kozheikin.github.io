@@ -1,0 +1,7 @@
+@import "gallery-radii.css";
+
+/* Capture each frame without the prototype background, focus or animation. */
+body{background:transparent;display:block;overflow:hidden}
+*{animation:none!important;transition:none!important}
+.phone::after{display:none}
+

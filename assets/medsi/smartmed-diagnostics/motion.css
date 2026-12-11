@@ -35,6 +35,11 @@ body { margin: 0; background: #faf9f8; font: 14px system-ui, sans-serif; }
   font: 600 11px/13px -apple-system, sans-serif;
   pointer-events: none;
 }
+.system-bar[data-matte] {
+  background: rgb(246 246 246 / var(--status-opacity, .6));
+  backdrop-filter: blur(22px);
+}
+.system-bar > * { opacity: calc(1 - var(--status-dim, 0)); }
 .system-bar span { margin-right: auto; }
 .system-bar img { align-self: flex-start; margin-top: 1px; }
 .system-home {
@@ -49,3 +54,19 @@ body { margin: 0; background: #faf9f8; font: 14px system-ui, sans-serif; }
   pointer-events: none;
 }
 .controls a { color: #17645f; white-space: nowrap; }
+
+.system-bar[data-search-pinned] { background: none; backdrop-filter: none; }
+.touch-ring {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 27px;
+  height: 27px;
+  border: 1.5px solid rgb(0 112 110 / 70%);
+  border-radius: 50%;
+  background: rgb(0 178 172 / 14%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 72%);
+  opacity: 0;
+  pointer-events: none;
+}
