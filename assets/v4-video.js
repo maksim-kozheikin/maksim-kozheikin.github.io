@@ -13,6 +13,11 @@
   function scan(){
     document.querySelectorAll("video[data-autoplay]").forEach(function(v){
       if(seen.has(v)) return; seen.add(v);
+      if(v.controls){
+        v.setAttribute("controlslist", "nodownload noplaybackrate noremoteplayback");
+        v.disablePictureInPicture = true;
+        v.disableRemotePlayback = true;
+      }
       if(io) io.observe(v);
     });
   }

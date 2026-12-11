@@ -291,11 +291,14 @@ a.row[aria-current="page"] .row-arr{color:var(--accent)}
   background:#F4EFEC;
 }
 .case-video-mobile {
-  width:min(100%,560px);
-  aspect-ratio:4 / 5;
+  width:100%;
+  height:auto;
+  max-height:700px;
+  aspect-ratio:auto;
   object-fit:contain;
-  margin:24px auto 0;
+  margin:24px 0 0;
 }
+.case-video-mobile:fullscreen { width:100%; height:100%; max-height:none; border-radius:0; }
 .block-num{font-size:var(--eyebrow);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .block-title{font-weight:700;font-size:var(--h2);letter-spacing:-.02em;margin-top:8px;line-height:1.2}
 .block-lead{color:var(--muted);margin-top:10px;max-width:60ch}
@@ -340,7 +343,7 @@ a.row[aria-current="page"] .row-arr{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=video-panel-1">
+<link rel="stylesheet" href="assets/v4.css?v=video-controls-2">
 <style>/* Medsi: заголовки кейсов («Единый стиль приложения», «Главный экран») того же размера, что разделы («Приложение SmartMed», «Исследования») */
 .block:not(.group) .block-title{font-size:var(--t-display);line-height:round(nearest,calc(var(--t-display) * 1.15),1px);letter-spacing:normal}</style>
 <link rel="stylesheet" href="assets/mobile-navigation.css?v=84">
@@ -405,7 +408,7 @@ a.row[aria-current="page"] .row-arr{color:var(--accent)}
 <script src="assets/ui.js?v=77"></script>
 <script src="assets/site.js?v=76"></script>
 <script src="assets/v4.js?v=76"></script>
-<script defer src="assets/v4-video.js?v=76"></script>
+<script defer src="assets/v4-video.js?v=video-controls-2"></script>
 <script>
 /*CRM_IMG_S*/const IMG = {
   "marketing": "assets/medsi-marketing.png",
@@ -1009,7 +1012,7 @@ const CURRENT = "medsi";
                 "height": 4216,
                 "alt": "Главная страница аптеки до и после обновления",
                 "cap": "",
-                "w": 80
+                "w": 100
               }
             ]
           }
@@ -2096,7 +2099,7 @@ const CURRENT = "medsi";
                 "height": 4208,
                 "alt": "Pharmacy home screen before and after the redesign",
                 "cap": "",
-                "w": 80
+                "w": 100
               }
             ]
           }
