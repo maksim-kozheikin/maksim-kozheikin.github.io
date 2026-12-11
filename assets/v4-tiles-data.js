@@ -130,7 +130,7 @@ const V4_WORK_TILES = [
       "ru": "Запись на диагностику",
       "en": "Booking a diagnostic exam"
     },
-    "href": "case-medsi.html#flow"
+    "href": "case-medsi.html#flow-video"
   },
   {
     "id": "medsi-doctor",
@@ -148,7 +148,7 @@ const V4_WORK_TILES = [
       "ru": "Аптека",
       "en": "Pharmacy"
     },
-    "href": "case-medsi.html#pharmacy"
+    "href": "case-medsi.html#pharmacy-video"
   },
   {
     "id": "sber-menu",
