@@ -128,7 +128,7 @@ const V4_WORK_TILES = [
     "co": "Medsi",
     "ti": {
       "ru": "Запись на диагностику",
-      "en": "Booking a diagnostic exam"
+      "en": "Book diagnostics"
     },
     "href": "case-medsi.html#flow-video"
   },

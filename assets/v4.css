@@ -728,3 +728,21 @@ html body .sidebar a.row[aria-current="page"]:hover .row-arr{transform:translate
 /* Approved global content controls. */
 html body a[href*="linkedin.com"]{display:none!important}
 html body .duties-more{margin-top:8px;position:relative;z-index:1}
+
+/* Approved tile hover 33: compact surface fade, company above title, bare aligned arrow. */
+html body #projects .m-tile{--caption-surface:var(--sel,#F4EFEC)}
+html body #projects :is(.m-tile:not(.m-app-motion),.m-app-motion .sber-app-motion-link)::before{
+  content:"";position:absolute;inset:auto 0 0;height:140px;max-height:100%;z-index:1;pointer-events:none;opacity:0;
+  background:linear-gradient(to top,var(--caption-surface),color-mix(in srgb,var(--caption-surface) 72%,transparent) 28%,color-mix(in srgb,var(--caption-surface) 0%,transparent));
+  transition:opacity .2s ease;
+}
+html body #projects .m-caption{position:absolute;left:18px;right:72px;bottom:18px;z-index:2;display:flex;flex-direction:column;gap:4px;opacity:0;pointer-events:none;transition:opacity .2s ease}
+html body #projects .m-tile .m-caption .row-yr,
+html body #projects .m-tile .m-caption .row-ti{position:static;inset:auto;margin:0;padding:0;flex:none;opacity:1;color:var(--ink);transform:none;text-shadow:none}
+html body #projects .m-tile .m-caption .row-yr{font-size:14px;line-height:20px;font-weight:400}
+html body #projects .m-tile .m-caption .row-ti{position:relative;display:block;min-height:0;font-size:16px;line-height:21px;font-weight:500;white-space:normal;overflow-wrap:break-word}
+html body #projects .m-tile .row-arr{right:-54px;top:50%;bottom:auto;margin-top:-16px;width:32px;height:32px;z-index:2;opacity:0;background:none;border-radius:0;color:var(--ink);transition:opacity .2s ease}
+html body #projects .m-tile:is(:hover,:focus-within,.is-touched) :is(.m-caption,.row-arr){opacity:1}
+html body #projects .m-tile:not(.m-app-motion):is(:hover,:focus-within,.is-touched)::before,
+html body #projects .m-app-motion:is(:hover,:focus-within,.is-touched) .sber-app-motion-link::before{opacity:1}
+@media(prefers-reduced-motion:reduce){html body #projects :is(.m-caption,.m-tile .row-arr,.m-tile::before,.sber-app-motion-link::before){transition:none}}
