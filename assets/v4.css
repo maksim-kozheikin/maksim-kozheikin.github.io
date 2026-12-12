@@ -26,7 +26,7 @@
 .row-ico img{width:100%;height:100%;object-fit:cover}
 .v4row .row-arr{margin-left:auto;font-size:1.1rem;order:0}
 /* оранжевый только на кнопках — в панели открытый проект выделяется жирным */
-.sidebar a.row:hover .row-ti,.sidebar a.row:hover .row-arr,.sidebar a.row[aria-current="page"] .row-ti,.sidebar a.row[aria-current="page"] .row-arr{color:var(--accent)}
+.sidebar a.row:is(:hover,.is-tile-hover) .row-ti,.sidebar a.row:is(:hover,.is-tile-hover) .row-arr,.sidebar a.row[aria-current="page"] .row-ti,.sidebar a.row[aria-current="page"] .row-arr{color:var(--accent)}
 .sidebar a.row[aria-current="page"] .row-ti{font-weight:600}
 .subnav a:hover,.subnav a.grp:hover,.subnav a.cs:hover{color:var(--accent)}
 .subnav a.active{color:var(--accent);font-weight:600}
@@ -170,7 +170,7 @@ html{scrollbar-gutter:stable}
 
 /* v4.8 — AI серым, ховер на каждой строке (название, год, стрелка) */
 .tag-ai{background:var(--sel);color:var(--muted);font-weight:600}
-.sidebar .v4row:hover .row-ti,.sidebar .v4row:hover .row-yr,.sidebar .v4row:hover .row-arr{color:var(--accent)}
+.sidebar .v4row:is(:hover,.is-tile-hover) .row-ti,.sidebar .v4row:is(:hover,.is-tile-hover) .row-yr,.sidebar .v4row:is(:hover,.is-tile-hover) .row-arr{color:var(--accent)}
 .sidebar a.row[aria-current="page"] .row-yr{color:var(--accent)}
 .row-yr{transition:color .15s}
 
@@ -206,7 +206,7 @@ html{scrollbar-gutter:stable}
 .exp-meta,.exp-meta.exp-when,.exp-prof,.exp-meta .exp-eyebrow,.exp-meta .exp-summary{color:var(--muted)}
 .v4life .row-arr{opacity:1}
 /* ховер и открытый пункт остаются оранжевыми */
-.sidebar .v4row:hover .row-ti,.sidebar .v4row:hover .row-yr,.sidebar .v4row:hover .row-arr,
+.sidebar .v4row:is(:hover,.is-tile-hover) .row-ti,.sidebar .v4row:is(:hover,.is-tile-hover) .row-yr,.sidebar .v4row:is(:hover,.is-tile-hover) .row-arr,
 .sidebar a.row[aria-current="page"] .row-ti,.sidebar a.row[aria-current="page"] .row-yr,.sidebar a.row[aria-current="page"] .row-arr,
 .subnav a:hover,.subnav a.grp:hover,.subnav a.cs:hover,.subnav a.active{color:var(--accent)}
 
@@ -216,9 +216,9 @@ html{scrollbar-gutter:stable}
 .sidebar a.row[aria-current="page"] .tag-ai{color:var(--accent)}
 
 /* v4.14 — при наведении строка тоже целиком оранжевая */
-.sidebar .v4row:hover .row-prof,
-.sidebar .v4row:hover .tag-kind,
-.sidebar .v4row:hover .tag-ai{color:var(--accent)}
+.sidebar .v4row:is(:hover,.is-tile-hover) .row-prof,
+.sidebar .v4row:is(:hover,.is-tile-hover) .tag-kind,
+.sidebar .v4row:is(:hover,.is-tile-hover) .tag-ai{color:var(--accent)}
 .row-prof,.tag{transition:color .15s}
 
 /* =====================================================
@@ -313,7 +313,7 @@ html{scrollbar-gutter:stable}
    — все заголовки одного размера и жирности с именем слева вверху
    — подзаголовки внутри текста — того же размера, что текст
 ============================================================ */
-.sidebar a.row[aria-current="page"] .row-ti,.sidebar .v4row:hover .row-ti,
+.sidebar a.row[aria-current="page"] .row-ti,.sidebar .v4row:is(:hover,.is-tile-hover) .row-ti,
 .subnav a.active,.subnav a:hover{font-weight:400}
 .subnav a:hover{padding-left:0}
 
@@ -603,7 +603,7 @@ body{font-size:var(--t-body)}
 /* v4.53 — строки слева. Выбранная строка на серой подложке со средним весом, при наведении название тоже среднего веса */
 html body .sidebar a.row[aria-current="page"]{background:var(--sel);border-radius:10px;border-top-color:transparent;border-bottom-color:transparent;margin-inline:-8px;padding-inline:10px}
 html body .sidebar a.row[aria-current="page"] .row-ti{font-weight:500}
-html body .sidebar a.row:hover .row-ti{font-weight:500}
+html body .sidebar a.row:is(:hover,.is-tile-hover) .row-ti{font-weight:500}
 html body .sidebar a.row[aria-current="page"] + a.row{border-top-color:transparent}
 html body .sidebar a.row:has(+ a.row[aria-current="page"]){border-bottom-color:transparent}
 html body .sidebar a.row[aria-current="page"] .tag-kind,html body .sidebar a.row[aria-current="page"] .tag-ai{box-shadow:0 0 0 1.5px var(--bg)}
@@ -689,7 +689,7 @@ html body,html body *{letter-spacing:normal!important}
 .v4link::after{font-size:13px}.life-ai{font-size:13px}
 .points li::before,.duties li::before{font-size:14px}
 /* Hover moves the arrow only, not the row contents. */
-html body .sidebar a.row:not([aria-current="page"]):hover{padding-left:2px}
+html body .sidebar a.row:not([aria-current="page"]):is(:hover,.is-tile-hover){padding-left:2px}
 /* Integer line heights follow the rounded type sizes. */
 body{line-height:26px}
 .side-name,.cv-title,.exp-role,.block-title,.main-inner .section-head{line-height:round(nearest,calc(var(--t-display) * 1.15),1px)}
@@ -711,7 +711,7 @@ html body .sidebar .row-end .v4enddot{margin:0;width:7px;flex:0 0 7px}
 html body .sidebar .row-end .v4live{position:relative;right:auto;top:auto;margin:0;width:7px;height:7px}
 html body .sidebar .row-end .row-arr{margin:0}
 html body .sidebar .row-tags:has(.is-live){padding-right:0}
-html body .sidebar a.row[aria-current="page"]:hover .row-arr{transform:translateX(3px) rotate(90deg)}
+html body .sidebar a.row[aria-current="page"]:is(:hover,.is-tile-hover) .row-arr{transform:translateX(3px) rotate(90deg)}
 .mobile-menu-close{display:none}
 @media(max-width:900px){
   body.nav-open{overflow:hidden}
@@ -742,7 +742,7 @@ html body #projects .m-tile .m-caption .row-ti{position:static;inset:auto;margin
 html body #projects .m-tile .m-caption .row-yr{font-size:14px;line-height:20px;font-weight:400}
 html body #projects .m-tile .m-caption .row-ti{position:relative;display:block;min-height:0;font-size:16px;line-height:21px;font-weight:500;white-space:normal;overflow-wrap:break-word}
 html body #projects .m-tile .row-arr{right:-54px;top:50%;bottom:auto;margin-top:-5px;width:6px;height:10px;z-index:2;opacity:0;background:none;border-radius:0;color:var(--ink);transition:opacity .2s ease}
-html body #projects .m-tile:is(:hover,:focus-within,.is-touched) :is(.m-caption,.row-arr){opacity:1}
-html body #projects .m-tile:not(.m-app-motion):is(:hover,:focus-within,.is-touched)::before,
-html body #projects .m-app-motion:is(:hover,:focus-within,.is-touched) .sber-app-motion-link::before{opacity:1}
-@media(prefers-reduced-motion:reduce){html body #projects :is(.m-caption,.m-tile .row-arr,.m-tile::before,.sber-app-motion-link::before){transition:none}}
+html body #projects .m-tile:is(:hover,:focus-within,.is-touched,.is-menu-hover) :is(.m-caption,.row-arr){opacity:1}
+html body #projects .m-tile:not(.m-app-motion):is(:hover,:focus-within,.is-touched,.is-menu-hover)::before,
+html body #projects .m-app-motion:is(:hover,:focus-within,.is-touched,.is-menu-hover) .sber-app-motion-link::before{opacity:1}
+@media(prefers-reduced-motion:reduce){html body #projects :is(.m-caption,.m-tile .row-arr),html body #projects .m-tile:not(.m-app-motion)::before,html body #projects .m-app-motion .sber-app-motion-link::before{transition:none}}
