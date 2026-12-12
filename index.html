@@ -56,12 +56,12 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .row{display:flex;gap:12px;align-items:baseline;padding:11px 2px;border-top:1px solid var(--line);
   transition:padding-left .18s,color .18s}
 .list > .row:last-child,.list > a.row:last-of-type{border-bottom:1px solid var(--line)}
-a.row:hover{padding-left:7px}
+a.row:is(:hover,.is-tile-hover){padding-left:7px}
 .row-yr{flex:0 0 82px;font-size:var(--small);color:var(--faint);font-variant-numeric:tabular-nums}
 .row-ti{font-size:var(--text);line-height:1.4}
 .row-arr{margin-left:auto;color:var(--faint);font-size:var(--text);line-height:1;align-self:center;transition:transform .2s,color .2s}
 .chip-tag ~ .row-arr{margin-left:10px}
-a.row:hover .row-arr{transform:translateX(3px)}
+a.row:is(:hover,.is-tile-hover) .row-arr{transform:translateX(3px)}
 a.row[aria-current="page"] .row-arr{transform:rotate(90deg)}
 a.row[aria-current="page"] .row-ti{color:var(--accent);font-weight:600}
 a.row[aria-current="page"] .row-arr{color:var(--accent)}
@@ -249,7 +249,7 @@ body[data-mode="life"] [data-view="personal"]{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.duties{max-height:none!important}.toggle{display:none!important}.sidebar,.topbar,.scrim,.back,.dl-btn,#home{display:none!important}.cv-view{display:block!important}.main{padding:0}}
 </style>
-<link rel="stylesheet" href="assets/v4.css?v=tile-arrow-inset">
+<link rel="stylesheet" href="assets/v4.css?v=tile-menu-hover-both">
 <link rel="stylesheet" href="assets/mobile-navigation.css?v=tablet-grid">
 <style>
   .m-tile:has(.m-video-portrait) {
@@ -364,7 +364,7 @@ body[data-mode="life"] [data-view="personal"]{display:block}
 <link rel="stylesheet" href="assets/sber-app-motion.css?v=search-grid">
 <script src="assets/sber-app-motion.js?v=3"></script>
 <script src="assets/v4-tiles-data.js?v=booking-label"></script>
-<script src="assets/v4-tiles.js?v=tile-arrow-inset"></script>
+<script src="assets/v4-tiles.js?v=tile-menu-hover-both"></script>
 <script src="assets/v4-video.js?v=video-controls-2"></script>
 <script>
 /* ============================================================
@@ -699,6 +699,7 @@ function renderExperience(){
 function renderSideNav(){
   v4Side(LANG);
   $("#side-nav").innerHTML = v4List(LANG, p=>v4Row(p, LANG, false));
+  v4TilesBindMenuHover($("#projects"));
 }
 function renderEducation(){
   $("#education").innerHTML = EDUCATION.map(e=>

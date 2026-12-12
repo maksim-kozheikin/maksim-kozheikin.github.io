@@ -15,6 +15,61 @@ const TILE_PRESETS = [
 ];
 const V4_TILES_LS = "v4tiles2";
 const v4TilesEdit = () => !!window.__V4CRM || /[?&#](crm|tiles)\b/.test(location.search + location.hash) || document.documentElement.classList.contains("crm-on");
+
+/* Tiles and their destination's sidebar row share their real hover styles. */
+function v4TilesBindMenuHover(box){
+  if(!box) return;
+  if(!box.__menuHover){
+    let pointerTile = null;
+    let pointerRow = null;
+    const nav = document.getElementById("side-nav");
+    const tileAt = target => target instanceof Element ? target.closest(".m-tile") : null;
+    const rowAt = target => target instanceof Element ? target.closest("#side-nav a.row") : null;
+    const tileLink = tile => tile?.matches("a[href]") ? tile : tile?.querySelector("a[href]");
+    const destination = link => {
+      if(!link) return null;
+      const url = new URL(link.href, location.href);
+      url.hash = "";
+      url.searchParams.sort();
+      return url.href;
+    };
+    const sync = () => {
+      const hoveredTile = pointerTile?.isConnected ? pointerTile : null;
+      const hoveredRow = pointerRow?.isConnected ? pointerRow : null;
+      const focusedTile = tileAt(document.activeElement);
+      const tile = hoveredTile || (!hoveredRow && box.contains(focusedTile) ? focusedTile : null);
+      const row = hoveredRow || (!hoveredTile ? rowAt(document.activeElement) : null);
+      const target = v4TilesEdit() ? null : destination(tileLink(tile));
+      const tileTarget = v4TilesEdit() ? null : destination(row);
+      document.querySelectorAll("#side-nav a.row").forEach(row => {
+        row.classList.toggle("is-tile-hover", Boolean(target && destination(row) === target));
+      });
+      box.querySelectorAll(".m-tile").forEach(tile => {
+        tile.classList.toggle("is-menu-hover", Boolean(tileTarget && destination(tileLink(tile)) === tileTarget));
+      });
+    };
+    const track = (surface, find, setPointer) => {
+      if(!surface) return;
+      surface.addEventListener("pointerover", event => {
+        if(event.pointerType === "touch") return;
+        setPointer(find(event.target));
+        sync();
+      });
+      surface.addEventListener("pointerout", event => {
+        if(event.pointerType === "touch") return;
+        const next = find(event.relatedTarget);
+        setPointer(surface.contains(next) ? next : null);
+        sync();
+      });
+      surface.addEventListener("focusin", sync);
+      surface.addEventListener("focusout", () => queueMicrotask(sync));
+    };
+    track(box, tileAt, tile => {pointerTile = tile;});
+    track(nav, rowAt, row => {pointerRow = row;});
+    box.__menuHover = {sync};
+  }
+  box.__menuHover.sync();
+}
 function v4TilesLocal(){ try{ return JSON.parse(localStorage.getItem(V4_TILES_LS)||"{}"); }catch(e){ return {}; } }
 function v4TilesSave(o){ try{ localStorage.setItem(V4_TILES_LS, JSON.stringify(o)); }catch(e){} }
 
