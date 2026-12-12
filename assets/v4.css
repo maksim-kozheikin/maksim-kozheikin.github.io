@@ -741,7 +741,7 @@ html body #projects .m-tile .m-caption .row-yr,
 html body #projects .m-tile .m-caption .row-ti{position:static;inset:auto;margin:0;padding:0;flex:none;opacity:1;color:var(--ink);transform:none;text-shadow:none}
 html body #projects .m-tile .m-caption .row-yr{font-size:14px;line-height:20px;font-weight:400}
 html body #projects .m-tile .m-caption .row-ti{position:relative;display:block;min-height:0;font-size:16px;line-height:21px;font-weight:500;white-space:normal;overflow-wrap:break-word}
-html body #projects .m-tile .row-arr{right:-54px;top:50%;bottom:auto;margin-top:-16px;width:32px;height:32px;z-index:2;opacity:0;background:none;border-radius:0;color:var(--ink);transition:opacity .2s ease}
+html body #projects .m-tile .row-arr{right:-54px;top:50%;bottom:auto;margin-top:-5px;width:6px;height:10px;z-index:2;opacity:0;background:none;border-radius:0;color:var(--ink);transition:opacity .2s ease}
 html body #projects .m-tile:is(:hover,:focus-within,.is-touched) :is(.m-caption,.row-arr){opacity:1}
 html body #projects .m-tile:not(.m-app-motion):is(:hover,:focus-within,.is-touched)::before,
 html body #projects .m-app-motion:is(:hover,:focus-within,.is-touched) .sber-app-motion-link::before{opacity:1}

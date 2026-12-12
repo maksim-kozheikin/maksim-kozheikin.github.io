@@ -48,7 +48,8 @@ function v4Mosaic(L, mode){
     const href = it ? it.href : (p ? p.href : `life.html?id=${e.id}`);
     const top = it ? v4Txt(it.co, L) : e.yr;
     const name = it ? v4Txt(it.ti, L) : v4Txt(e.ti, L);
-    const labels = `<span class="m-caption"><span class="row-yr">${top}</span><span class="row-ti">${name}<span class="row-arr">${uiIcon("chevron")}</span></span></span>`;
+    const tileArrow = uiIcon("chevron").replace('viewBox="0 0 10 10" width="10"', 'viewBox="2 0 6 10" width="6"');
+    const labels = `<span class="m-caption"><span class="row-yr">${top}</span><span class="row-ti">${name}<span class="row-arr">${tileArrow}</span></span></span>`;
     const search = t.motion === "sber-search";
     let img = "";
     if(t.video){
